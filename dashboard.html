@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GenesisAI - AI自动开发平台</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <!-- 顶部菜单栏 -->
+    <header class="header">
+        <div class="header-left">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <path d="M12 3L21 9V15L12 21L3 15V9L12 3Z" stroke="#8974C6" stroke-width="2" fill="none"/>
+                        <circle cx="12" cy="12" r="5" fill="#8974C6" opacity="0.8"/>
+                        <path d="M9 9L15 15M15 9L9 15" stroke="#1A1B1D" stroke-width="2"/>
+                    </svg>
+                </div>
+                <span class="project-name">GenesisAI</span>
+            </div>
+            
+            <!-- 项目选择器 -->
+            <div class="project-selector" id="projectSelector">
+                <div class="current-project">
+                    <span class="current-project-name">GenesisiAI原型</span>
+                    <svg class="dropdown-arrow" width="12" height="12" viewBox="0 0 12 12" fill="currentColor">
+                        <path d="M6 8L1 3H11L6 8Z"/>
+                    </svg>
+                </div>
+                
+                <!-- 项目下拉菜单 -->
+                <div class="project-dropdown" id="projectDropdown">
+                    <!-- 操作按钮区域 -->
+                    <div class="project-actions">
+                        <div class="project-action-item" data-action="new">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                                <path d="M8 1V15M1 8H15" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                            新建项目
+                        </div>
+                        <div class="project-action-item" data-action="open">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                                <path d="M2 3H6L8 5H14V13H2V3Z" stroke="currentColor" stroke-width="1.5" fill="none"/>
+                            </svg>
+                            打开项目
+                        </div>
+                    </div>
+                    
+                    <div class="project-divider"></div>
+                    
+                    <!-- 最近项目列表 -->
+                    <div class="recent-projects">
+                        <div class="recent-title">最近</div>
+                        <div class="recent-list">
+                            <div class="recent-item active" data-project="GenesisiAI原型">
+                                <div class="project-icon" style="background: #4CAF50;">G</div>
+                                <div class="project-info">
+                                    <div class="project-name">GenesisiAI原型</div>
+                                    <div class="project-path">D:\091.AIProduct\GenesisiAI原型</div>
+                                </div>
+                                <svg class="check-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                                    <path d="M3 8L6 11L13 4" stroke="#4CAF50" stroke-width="2" fill="none"/>
+                                </svg>
+                            </div>
+                            <div class="recent-item" data-project="日常产品需求">
+                                <div class="project-icon" style="background: #2196F3;">日</div>
+                                <div class="project-info">
+                                    <div class="project-name">日常产品需求</div>
+                                    <div class="project-path">D:\091.AIProduct\日常产品需求</div>
+                                </div>
+                            </div>
+                            <div class="recent-item" data-project="MGTV-GameConfigBackend">
+                                <div class="project-icon" style="background: #FF9800;">M</div>
+                                <div class="project-info">
+                                    <div class="project-name">MGTV-GameConfigBackend</div>
+                                    <div class="project-path">D:\091.AIProduct\MGTV-GameConfigBackend</div>
+                                </div>
+                            </div>
+                            <div class="recent-item" data-project="gametest">
+                                <div class="project-icon" style="background: #9C27B0;">g</div>
+                                <div class="project-info">
+                                    <div class="project-name">gametest</div>
+                                    <div class="project-path">D:\091.AIProduct\gametest</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="header-right">
+            <div class="header-actions">
+                <!-- 演示按钮 -->
+                <button class="demo-btn" id="demoBtn" title="播放AI对话演示">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M8 5v14l11-7z"/>
+                    </svg>
+                    演示
+                </button>
+                
+                <!-- 设置按钮 -->
+                <div class="settings-menu" id="settingsMenu">
+                    <div class="settings-icon" id="settingsIcon" title="设置">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                            <path d="M10 12C11.1 12 12 11.1 12 10C12 8.9 11.1 8 10 8C8.9 8 8 8.9 8 10C8 11.1 8.9 12 10 12Z"/>
+                            <path d="M17.4 10C17.4 10 15.7 10.2 15.2 9.1C14.7 8 15.6 6.6 15.6 6.6C15.6 6.6 14.2 5.7 13.1 6.2C12 6.7 11.8 5 11.8 5H8.2C8.2 5 8 6.7 6.9 6.2C5.8 5.7 4.4 6.6 4.4 6.6C4.4 6.6 5.3 8 4.8 9.1C4.3 10.2 2.6 10 2.6 10V14C2.6 14 4.3 13.8 4.8 14.9C5.3 16 4.4 17.4 4.4 17.4C4.4 17.4 5.8 18.3 6.9 17.8C8 17.3 8.2 19 8.2 19H11.8C11.8 19 12 17.3 13.1 17.8C14.2 18.3 15.6 17.4 15.6 17.4C15.6 17.4 14.7 16 15.2 14.9C15.7 13.8 17.4 14 17.4 14V10Z"/>
+                        </svg>
+                    </div>
+                    
+                    <!-- 设置下拉菜单 -->
+                    <div class="settings-dropdown" id="settingsDropdown">
+                        <div class="settings-item" data-settings="model">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                                <path d="M8 1L1 4.5V11.5L8 15L15 11.5V4.5L8 1Z" stroke="currentColor" stroke-width="1.5" fill="none"/>
+                                <circle cx="8" cy="8" r="2" fill="currentColor"/>
+                            </svg>
+                            大模型
+                        </div>
+                        <div class="settings-item" data-settings="agent">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                                <path d="M8 2C5.2 2 3 4.2 3 7V12L1 14H15L13 12V7C13 4.2 10.8 2 8 2Z"/>
+                                <circle cx="8" cy="6" r="2"/>
+                            </svg>
+                            智能体
+                        </div>
+                        <div class="settings-item" data-settings="mcp">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                                <rect x="2" y="2" width="5" height="5" rx="1"/>
+                                <rect x="9" y="2" width="5" height="5" rx="1"/>
+                                <rect x="2" y="9" width="5" height="5" rx="1"/>
+                                <rect x="9" y="9" width="5" height="5" rx="1"/>
+                            </svg>
+                            MCP
+                        </div>
+                        <div class="settings-item" data-settings="skill">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                                <path d="M8 1L10.5 6H16L11.5 9.5L13 15L8 11.5L3 15L4.5 9.5L0 6H5.5L8 1Z"/>
+                            </svg>
+                            SKILL
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="user-menu">
+                <div class="user-avatar" id="userAvatar">
+                    <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                        <circle cx="16" cy="16" r="16" fill="#8974C6"/>
+                        <circle cx="16" cy="12" r="4" fill="#1A1B1D"/>
+                        <path d="M16 18C12 18 8 20 8 24H24C24 20 20 18 16 18Z" fill="#1A1B1D"/>
+                    </svg>
+                </div>
+                <span class="user-name">GenesisAI</span>
+                
+                <!-- 用户下拉菜单 -->
+                <div class="dropdown-menu" id="dropdownMenu">
+                    <div class="menu-item" data-action="profile">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                            <path d="M8 8C9.1 8 10 7.1 10 6C10 4.9 9.1 4 8 4C6.9 4 6 4.9 6 6C6 7.1 6.9 8 8 8ZM8 10C5.8 10 4 11.8 4 14H12C12 11.8 10.2 10 8 10Z"/>
+                        </svg>
+                        个人账户
+                    </div>
+                    <div class="menu-item" data-action="help">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                            <path d="M8 1C4.1 1 1 4.1 1 8C1 11.9 4.1 15 8 15C11.9 15 15 11.9 15 8C15 4.1 11.9 1 8 1ZM8 13C5.2 13 3 10.8 3 8C3 5.2 5.2 3 8 3C10.8 3 13 5.2 13 8C13 10.8 10.8 13 8 13Z"/>
+                            <path d="M8 11C8.6 11 9 10.6 9 10C9 9.4 8.6 9 8 9C7.4 9 7 9.4 7 10C7 10.6 7.4 11 8 11ZM9 7H7V5H9V7Z"/>
+                        </svg>
+                        帮助我们
+                    </div>
+                    <div class="menu-item" data-action="docs">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                            <path d="M14 2H6C5.4 2 5 2.4 5 3V13C5 13.6 5.4 14 6 14H14C14.6 14 15 13.6 15 13V3C15 2.4 14.6 2 14 2ZM14 13H6V3H14V13Z"/>
+                            <path d="M3 4H1V14C1 14.6 1.4 15 2 15H12V13H3V4Z"/>
+                        </svg>
+                        社区文档
+                    </div>
+                    <div class="menu-item" data-action="version">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                            <path d="M8 1L15 5V11L8 15L1 11V5L8 1Z" stroke="currentColor" stroke-width="1" fill="none"/>
+                            <circle cx="8" cy="8" r="2" fill="currentColor"/>
+                        </svg>
+                        最新版本
+                    </div>
+                    <div class="menu-item" data-action="report">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                            <path d="M8 1L15 5V11L8 15L1 11V5L8 1Z" stroke="currentColor" stroke-width="1" fill="none"/>
+                            <path d="M8 7V11M8 5V6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        报告问题
+                    </div>
+                    <div class="menu-divider"></div>
+                    <div class="menu-item logout" data-action="logout">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                            <path d="M6 2H3C2.4 2 2 2.4 2 3V13C2 13.6 2.4 14 3 14H6M10 11L13 8L10 5M13 8H5"/>
+                        </svg>
+                        退出
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主内容区域 -->
+    <main class="main-content">
+        <!-- 左侧：全局聊天区域 -->
+        <div class="chat-container">
+            <!-- 聊天记录区域 -->
+            <div class="chat-history" id="globalChat">
+                <div class="welcome-message">
+                    <div class="ai-avatar">AI</div>
+                    <div class="message-content">
+                        <div class="message-text">欢迎来到GenesisAI！我可以帮您进行项目设定、原型设计、资源管理和开发工作。请告诉我您的需求...</div>
+                        <div class="message-time">刚刚</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 输入区域 -->
+            <div class="input-area">
+                <!-- 快捷操作栏 -->
+                <div class="quick-actions">
+                    <div class="quick-action-item" data-action="pages">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                            <path d="M14 2H6C5.4 2 5 2.4 5 3V13C5 13.6 5.4 14 6 14H14C14.6 14 15 13.6 15 13V3C15 2.4 14.6 2 14 2ZM14 13H6V3H14V13Z"/>
+                            <path d="M3 4H1V14C1 14.6 1.4 15 2 15H12V13H3V4Z"/>
+                        </svg>
+                        推荐页面
+                    </div>
+                    <div class="quick-action-item" data-action="art">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                            <path d="M14 2H2C1.4 2 1 2.4 1 3V13C1 13.6 1.4 14 2 14H14C14.6 14 15 13.6 15 13V3C15 2.4 14.6 2 14 2ZM14 13H2V3H14V13Z"/>
+                            <circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1"/>
+                        </svg>
+                        推荐美术
+                    </div>
+                    <div class="quick-action-item" data-action="music">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                            <path d="M14 2H6C5.4 2 5 2.4 5 3V13C5 13.6 5.4 14 6 14H14C14.6 14 15 13.6 15 13V3C15 2.4 14.6 2 14 2ZM14 13H6V3H14V13Z"/>
+                            <path d="M11 5L8 8L11 11" stroke="currentColor" stroke-width="1" fill="none"/>
+                        </svg>
+                        推荐音乐
+                    </div>
+                    <div class="quick-action-item" data-action="values">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                            <path d="M14 2H2C1.4 2 1 2.4 1 3V13C1 13.6 1.4 14 2 14H14C14.6 14 15 13.6 15 13V3C15 2.4 14.6 2 14 2ZM14 13H2V3H14V13Z"/>
+                            <path d="M4 6H12M4 9H12M4 12H8" stroke="currentColor" stroke-width="1" fill="none"/>
+                        </svg>
+                        推荐数值
+                    </div>
+                </div>
+                
+                <!-- AI 信息栏 -->
+                <div class="ai-info-bar">
+                    <div class="ai-info-left">
+                        <div class="ai-avatar-small">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                <rect x="2" y="6" width="20" height="12" rx="2" fill="#F5A623"/>
+                                <circle cx="8" cy="12" r="2" fill="#1A1B1D"/>
+                                <circle cx="16" cy="12" r="2" fill="#1A1B1D"/>
+                                <path d="M9 16C9 16 10.5 17 12 17C13.5 17 15 16 15 16" stroke="#1A1B1D" stroke-width="1.5" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <span class="ai-name">@H5原型师</span>
+                        <span class="ai-status online"></span>
+                    </div>
+                </div>
+                
+                <!-- 输入框 -->
+                <div class="input-wrapper">
+                    <textarea class="message-input" id="globalMessageInput" placeholder="您正在与 H5原型师 聊天" rows="1"></textarea>
+                </div>
+                
+                <!-- 底部工具栏 -->
+                <div class="input-toolbar">
+                    <div class="toolbar-left">
+                        <button class="toolbar-btn" title="@ 提及">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="4"/>
+                                <path d="M16 8v8a4 4 0 0 0 4 4"/>
+                            </svg>
+                        </button>
+                        <button class="toolbar-btn" title="# 话题">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="4" y1="9" x2="20" y2="9"/>
+                                <line x1="4" y1="15" x2="20" y2="15"/>
+                                <line x1="10" y1="3" x2="8" y2="21"/>
+                                <line x1="16" y1="3" x2="14" y2="21"/>
+                            </svg>
+                        </button>
+                        <button class="toolbar-btn" title="上传图片">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="3" width="18" height="18" rx="2"/>
+                                <circle cx="8.5" cy="8.5" r="1.5" fill="currentColor"/>
+                                <path d="M21 15l-5-5L5 21"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="toolbar-right">
+                        <div class="model-selector">
+                            <span class="model-name">Kimi-K2.5</span>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="6 9 12 15 18 9"/>
+                            </svg>
+                        </div>
+                        <button class="toolbar-btn sparkle-btn" title="增强">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/>
+                            </svg>
+                        </button>
+                        <button class="toolbar-btn voice-btn" title="语音输入">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 2a3 3 0 0 1 3 3v7a3 3 0 0 1-6 0V5a3 3 0 0 1 3-3Z"/>
+                                <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                                <line x1="12" y1="19" x2="12" y2="22"/>
+                            </svg>
+                        </button>
+                        <button class="toolbar-btn send-btn" id="globalSendBtn" title="发送">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="22" y1="2" x2="11" y2="13"/>
+                                <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 右侧：资源面板 -->
+        <div class="resources-panel">
+            <!-- 资源面板顶部的 Tabs -->
+            <nav class="panel-tabs">
+                <button class="panel-tab active" data-tab="settings">设定</button>
+                <button class="panel-tab" data-tab="planning">策划</button>
+                <button class="panel-tab" data-tab="resources">资源</button>
+                <button class="panel-tab" data-tab="development">开发</button>
+            </nav>
+            
+            <!-- 资源内容区域 -->
+            <div class="panel-content">
+                <!-- 设定选项卡 -->
+                <div class="tab-content active" id="settings">
+                    <div class="settings-container">
+                        <!-- 顶部：游戏简介区 -->
+                        <div class="settings-section core-design">
+                            <div class="section-header">
+                                <h4 class="section-title">游戏简介</h4>
+                                <div class="section-actions">
+                                    <button class="btn btn-secondary btn-sm">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                                            <path d="M2 17l10 5 10-5"/>
+                                            <path d="M2 12l10 5 10-5"/>
+                                        </svg>
+                                        AI润色
+                                    </button>
+                                    <button class="btn btn-secondary btn-sm">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M9 11l3 3L22 4"/>
+                                            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                                        </svg>
+                                        AI识别预设
+                                    </button>
+                                    <button class="btn btn-primary btn-sm">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <rect x="3" y="3" width="18" height="18" rx="2"/>
+                                            <path d="M3 9h18"/>
+                                            <path d="M9 21V9"/>
+                                        </svg>
+                                        AI转方案
+                                    </button>
+                                    <button class="btn btn-success btn-sm">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+                                            <polyline points="17 21 17 13 7 13 7 21"/>
+                                            <polyline points="7 3 7 8 15 8"/>
+                                        </svg>
+                                        保存
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="design-textarea-wrapper">
+                                <textarea class="design-textarea" placeholder="请输入游戏世界观、核心体验文案...
+
+例如：
+• 世界观背景：赛博朋克风格的未来都市
+• 核心玩法：回合制策略卡牌对战
+• 目标用户：18-35岁核心玩家
+• 独特卖点：AI动态生成的关卡"></textarea>
+                            </div>
+                        </div>
+
+                        <!-- 中间三列：项目信息 | 美术风格 | 音频风格 -->
+                        <div class="settings-row three-columns">
+                            <!-- 策划风格预设 -->
+                            <div class="settings-section">
+                                <h4 class="section-title">策划风格预设</h4>
+                                <!-- 人格卡片 -->
+                                <div class="persona-card">
+                                    <div class="persona-avatar">
+                                        <div class="avatar-placeholder" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5">
+                                                <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                                                <path d="M2 17l10 5 10-5"/>
+                                                <path d="M2 12l10 5 10-5"/>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                    <div class="persona-info">
+                                        <h5 class="persona-name">宫本茂型</h5>
+                                        <p class="persona-desc">玩法直觉派，擅长从生活中提炼游戏乐趣</p>
+                                    </div>
+                                    <button class="persona-replace-btn">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M23 4v6h-6M1 20v-6h6"/>
+                                            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+                                        </svg>
+                                        替换
+                                    </button>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">核心世界观</label>
+                                    <textarea class="form-textarea" rows="4" placeholder="描述游戏的世界观背景...
+例如：
+• 世界观背景：末日废土、赛博都市、奇幻大陆...
+• 核心冲突：生存vs毁灭、秩序vs混乱...
+• 主题基调：希望、绝望、热血、治愈...
+• 独特设定：时间循环、记忆交易、灵魂契约..."></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">文风倾向</label>
+                                    <select class="form-select">
+                                        <option>选择文风倾向</option>
+                                        <option>网文爽文型（快节奏、强冲突）</option>
+                                        <option>日轻轻小说型（吐槽、日常感）</option>
+                                        <option>传统文学型（细腻、隐喻）</option>
+                                        <option>游戏文案型（简洁、功能性）</option>
+                                        <option>视觉小说型（分支、情感）</option>
+                                        <option>跑团模组型（规则、开放）</option>
+                                        <option>影视剧本型（镜头、对白）</option>
+                                        <option>克苏鲁型（不可名状、疯狂）</option>
+                                        <option>武侠江湖型（快意恩仇、侠义）</option>
+                                        <option>科幻硬核型（技术、理性）</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">游戏机制</label>
+                                    <select class="form-select">
+                                        <option>选择游戏机制</option>
+                                        <option>消除类</option>
+                                        <option>合成类</option>
+                                        <option>射击类</option>
+                                        <option>跑酷类</option>
+                                        <option>塔防类</option>
+                                        <option>解谜类</option>
+                                        <option>放置类</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">单局时长</label>
+                                    <select class="form-select">
+                                        <option>选择单局时长</option>
+                                        <option>1分钟内</option>
+                                        <option>1-3分钟</option>
+                                        <option>3-5分钟</option>
+                                        <option>5分钟+</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">内容深度</label>
+                                    <select class="form-select">
+                                        <option>选择内容深度</option>
+                                        <option>纯玩法无剧情</option>
+                                        <option>轻量背景设定</option>
+                                        <option>完整故事线</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- 美术风格预设 -->
+                            <div class="settings-section">
+                                <h4 class="section-title">美术风格预设</h4>
+                                <!-- 人格卡片 -->
+                                <div class="persona-card">
+                                    <div class="persona-avatar">
+                                        <div class="avatar-placeholder" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+                                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5">
+                                                <circle cx="12" cy="12" r="10"/>
+                                                <path d="M12 6v6l4 2"/>
+                                                <path d="M8 14s1.5 2 4 2 4-2 4-2"/>
+                                                <circle cx="9" cy="10" r="1" fill="white"/>
+                                                <circle cx="15" cy="10" r="1" fill="white"/>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                    <div class="persona-info">
+                                        <h5 class="persona-name">新海诚型</h5>
+                                        <p class="persona-desc">光影唯美派，每一帧都是壁纸</p>
+                                    </div>
+                                    <button class="persona-replace-btn">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M23 4v6h-6M1 20v-6h6"/>
+                                            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+                                        </svg>
+                                        替换
+                                    </button>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">参考图（5张）</label>
+                                    <div class="image-grid">
+                                        <div class="image-upload-slot">
+                                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                                <polyline points="17 8 12 3 7 8"/>
+                                                <line x1="12" y1="3" x2="12" y2="15"/>
+                                            </svg>
+                                        </div>
+                                        <div class="image-slot filled">
+                                            <div class="image-preview" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);"></div>
+                                            <span class="image-tag">像素</span>
+                                            <button class="image-remove">×</button>
+                                        </div>
+                                        <div class="image-slot filled">
+                                            <div class="image-preview" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);"></div>
+                                            <span class="image-tag">卡通</span>
+                                            <button class="image-remove">×</button>
+                                        </div>
+                                        <div class="image-upload-slot">
+                                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                                <polyline points="17 8 12 3 7 8"/>
+                                                <line x1="12" y1="3" x2="12" y2="15"/>
+                                            </svg>
+                                        </div>
+                                        <div class="image-upload-slot">
+                                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                                <polyline points="17 8 12 3 7 8"/>
+                                                <line x1="12" y1="3" x2="12" y2="15"/>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">风格标签</label>
+                                    <div class="style-tags">
+                                        <span class="tag active">像素</span>
+                                        <span class="tag active">卡通</span>
+                                        <span class="tag">国风</span>
+                                        <span class="tag">写实</span>
+                                        <span class="tag">二次元</span>
+                                        <span class="tag">LowPoly</span>
+                                        <span class="tag">赛博朋克</span>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">UI风格</label>
+                                    <div class="ui-style-options compact">
+                                        <div class="ui-style-card">
+                                            <div class="ui-preview flat"></div>
+                                            <span class="ui-name">扁平</span>
+                                        </div>
+                                        <div class="ui-style-card active">
+                                            <div class="ui-preview skeuomorphic"></div>
+                                            <span class="ui-name">拟物</span>
+                                        </div>
+                                        <div class="ui-style-card">
+                                            <div class="ui-preview scifi"></div>
+                                            <span class="ui-name">科幻</span>
+                                        </div>
+                                        <div class="ui-style-card">
+                                            <div class="ui-preview ancient"></div>
+                                            <span class="ui-name">古风</span>
+                                        </div>
+                                        <div class="ui-style-card">
+                                            <div class="ui-preview glass"></div>
+                                            <span class="ui-name">玻璃</span>
+                                        </div>
+                                        <div class="ui-style-card">
+                                            <div class="ui-preview neon"></div>
+                                            <span class="ui-name">霓虹</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">风格描述</label>
+                                    <textarea class="form-textarea" rows="3" placeholder="描述你想要的美术风格...
+例如：
+• 消除类游戏，糖果主题，色彩鲜艳饱和度高
+• 太空射击，霓虹光效，科技感UI
+• 古风合成，水墨画风，淡雅色调"></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">写实度调节</label>
+                                    <div class="slider-control">
+                                        <span>卡通</span>
+                                        <input type="range" class="slider" min="0" max="100" value="30">
+                                        <span>写实</span>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">构图倾向</label>
+                                    <div class="composition-options">
+                                        <span class="tag">对称</span>
+                                        <span class="tag active">留白</span>
+                                        <span class="tag">密集</span>
+                                        <span class="tag">黄金分割</span>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">色调偏好</label>
+                                    <div class="color-temp-options">
+                                        <div class="color-option cold">
+                                            <div class="color-circle" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);"></div>
+                                            <span>冷色</span>
+                                        </div>
+                                        <div class="color-option warm active">
+                                            <div class="color-circle" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);"></div>
+                                            <span>暖色</span>
+                                        </div>
+                                        <div class="color-option neutral">
+                                            <div class="color-circle" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);"></div>
+                                            <span>中性</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 音频风格预设 -->
+                            <div class="settings-section">
+                                <h4 class="section-title">音频风格预设</h4>
+                                <!-- 人格卡片 -->
+                                <div class="persona-card">
+                                    <div class="persona-avatar">
+                                        <div class="avatar-placeholder" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);">
+                                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5">
+                                                <path d="M9 18V5l12-2v13"/>
+                                                <circle cx="6" cy="18" r="3"/>
+                                                <circle cx="18" cy="16" r="3"/>
+                                                <path d="M9 9l12-2"/>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                    <div class="persona-info">
+                                        <h5 class="persona-name">汉斯·季默型</h5>
+                                        <p class="persona-desc">史诗交响派，用音乐构筑宏大叙事</p>
+                                    </div>
+                                    <button class="persona-replace-btn">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M23 4v6h-6M1 20v-6h6"/>
+                                            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+                                        </svg>
+                                        替换
+                                    </button>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">参考音频</label>
+                                    <div class="audio-upload-area">
+                                        <div class="audio-slot filled">
+                                            <div class="audio-waveform">
+                                                <div class="wave-bar" style="height: 20%"></div>
+                                                <div class="wave-bar" style="height: 40%"></div>
+                                                <div class="wave-bar" style="height: 60%"></div>
+                                                <div class="wave-bar" style="height: 80%"></div>
+                                                <div class="wave-bar" style="height: 50%"></div>
+                                                <div class="wave-bar" style="height: 30%"></div>
+                                                <div class="wave-bar" style="height: 70%"></div>
+                                                <div class="wave-bar" style="height: 90%"></div>
+                                            </div>
+                                            <span class="audio-name">参考音乐_01.mp3</span>
+                                            <button class="audio-remove">×</button>
+                                        </div>
+                                        <div class="audio-upload-btn">
+                                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                                <polyline points="17 8 12 3 7 8"/>
+                                                <line x1="12" y1="3" x2="12" y2="15"/>
+                                            </svg>
+                                            上传参考音频
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">风格标签</label>
+                                    <div class="style-tags">
+                                        <span class="tag">电子</span>
+                                        <span class="tag active">古风</span>
+                                        <span class="tag">8bit</span>
+                                        <span class="tag">管弦</span>
+                                        <span class="tag">摇滚</span>
+                                        <span class="tag">爵士</span>
+                                        <span class="tag">氛围</span>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">情绪倾向</label>
+                                    <div class="mood-options">
+                                        <span class="tag">欢快</span>
+                                        <span class="tag active">史诗</span>
+                                        <span class="tag">紧张</span>
+                                        <span class="tag">宁静</span>
+                                        <span class="tag">神秘</span>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">BPM 范围</label>
+                                    <div class="bpm-range">
+                                        <div class="bpm-slider">
+                                            <div class="bpm-track">
+                                                <div class="bpm-fill" style="left: 20%; right: 40%;"></div>
+                                                <div class="bpm-handle" style="left: 20%;"></div>
+                                                <div class="bpm-handle" style="left: 60%;"></div>
+                                            </div>
+                                        </div>
+                                        <div class="bpm-labels">
+                                            <span>60</span>
+                                            <span class="bpm-value">90-140</span>
+                                            <span>180</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">音量倾向</label>
+                                    <div class="volume-tendency">
+                                        <div class="tendency-option">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+                                                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                                            </svg>
+                                            <span>舒缓</span>
+                                        </div>
+                                        <div class="tendency-option active">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+                                                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                                                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+                                            </svg>
+                                            <span>激昂</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 底部操作栏 -->
+                        <div class="settings-footer">
+                            <div class="footer-left">
+                                <button class="btn btn-secondary">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                        <polyline points="7 10 12 15 17 10"/>
+                                        <line x1="12" y1="15" x2="12" y2="3"/>
+                                    </svg>
+                                    导出配置
+                                </button>
+                                <button class="btn btn-secondary">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                        <polyline points="17 8 12 3 7 8"/>
+                                        <line x1="12" y1="3" x2="12" y2="15"/>
+                                    </svg>
+                                    导入配置
+                                </button>
+                            </div>
+                            <div class="footer-right">
+                                <span class="save-status">已自动保存</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 策划选项卡 -->
+                <div class="tab-content" id="planning">
+                    <div class="planning-container">
+                        <!-- 内容库区域 -->
+                        <div class="planning-section">
+                            <div class="section-header">
+                                <h4 class="section-title">📚 内容库</h4>
+                                <div class="section-actions">
+                                    <button class="btn btn-secondary btn-sm" id="uploadDocBtn">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                            <polyline points="17 8 12 3 7 8"/>
+                                            <line x1="12" y1="3" x2="12" y2="15"/>
+                                        </svg>
+                                        上传
+                                    </button>
+                                    <button class="btn btn-primary btn-sm" id="aiGenDocBtn">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                                            <path d="M2 17l10 5 10-5"/>
+                                            <path d="M2 12l10 5 10-5"/>
+                                        </svg>
+                                        AI生成
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="doc-list" id="docList">
+                                <!-- 文档列表将在这里动态生成 -->
+                            </div>
+                        </div>
+
+                        <!-- 配置表列表区域 -->
+                        <div class="planning-section">
+                            <div class="section-header">
+                                <h4 class="section-title">📋 配置表</h4>
+                            </div>
+                            <div class="config-grid" id="configGrid">
+                                <!-- 配置表卡片将在这里动态生成 -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 配置表详情页（默认隐藏） -->
+                    <div class="config-detail" id="configDetail" style="display: none;">
+                        <div class="detail-header">
+                            <button class="btn btn-text" id="backToListBtn">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="19" y1="12" x2="5" y2="12"/>
+                                    <polyline points="12 19 5 12 12 5"/>
+                                </svg>
+                                返回
+                            </button>
+                            <h4 class="detail-title" id="detailTitle">配置表名称</h4>
+                            <button class="btn btn-primary btn-sm" id="saveConfigBtn">保存</button>
+                        </div>
+                        <div class="detail-info" id="detailInfo"></div>
+                        <div class="detail-table-wrapper">
+                            <table class="config-table" id="configTable">
+                                <thead id="tableHead"></thead>
+                                <tbody id="tableBody"></tbody>
+                            </table>
+                        </div>
+                        <div class="detail-actions">
+                            <button class="btn btn-secondary btn-sm" id="addRowBtn">+ 添加行</button>
+                            <button class="btn btn-ai btn-sm" id="aiFillDetailBtn">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                                    <path d="M2 17l10 5 10-5"/>
+                                    <path d="M2 12l10 5 10-5"/>
+                                </svg>
+                                AI填充
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 资源选项卡 -->
+                <div class="tab-content" id="resources">
+                    <div class="resources-container">
+                        <!-- 搜索栏 -->
+                        <div class="resources-search-bar">
+                            <div class="search-input-wrapper">
+                                <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="11" cy="11" r="8"/>
+                                    <path d="m21 21-4.35-4.35"/>
+                                </svg>
+                                <input type="text" class="resources-search-input" id="resourceSearch" placeholder="搜索资源...">
+                            </div>
+                            <button class="view-toggle-btn" id="viewToggleBtn" title="切换视图">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="3" y="3" width="7" height="7"/>
+                                    <rect x="14" y="3" width="7" height="7"/>
+                                    <rect x="14" y="14" width="7" height="7"/>
+                                    <rect x="3" y="14" width="7" height="7"/>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <!-- 资源类型筛选栏 -->
+                        <div class="resources-type-filter">
+                            <button class="type-filter-btn active" data-type="all">全部</button>
+                            <button class="type-filter-btn" data-type="character">角色</button>
+                            <button class="type-filter-btn" data-type="background">背景</button>
+                            <button class="type-filter-btn" data-type="ui">UI</button>
+                            <button class="type-filter-btn" data-type="effect">特效</button>
+                            <button class="type-filter-btn" data-type="icon">图标</button>
+                            <button class="type-filter-btn" data-type="bgm">BGM</button>
+                            <button class="type-filter-btn" data-type="sfx">音效</button>
+                        </div>
+
+                        <!-- 统计信息 -->
+                        <div class="resources-stats">
+                            <span class="stats-text">共 <strong id="totalResourceCount">30</strong> 个资源</span>
+                        </div>
+
+                        <!-- 资源网格 -->
+                        <div class="resources-grid" id="resourcesGrid">
+                            <!-- 资源卡片将通过JS动态生成 -->
+                        </div>
+
+                        <!-- 上传按钮 -->
+                        <button class="resource-upload-btn" id="resourceUploadBtn">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                <polyline points="17 8 12 3 7 8"/>
+                                <line x1="12" y1="3" x2="12" y2="15"/>
+                            </svg>
+                            上传资源
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 资源详情弹窗 -->
+                <div class="resource-detail-modal" id="resourceDetailModal" style="display: none;">
+                    <div class="modal-overlay" id="modalOverlay"></div>
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h4 class="modal-title" id="modalResourceName">资源名称</h4>
+                            <button class="modal-close" id="modalClose">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="18" y1="6" x2="6" y2="18"/>
+                                    <line x1="6" y1="6" x2="18" y2="18"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="modal-body">
+                            <!-- 预览区域 -->
+                            <div class="modal-preview" id="modalPreview">
+                                <!-- 图片或音频预览 -->
+                            </div>
+                            <!-- 信息区域 -->
+                            <div class="modal-info">
+                                <div class="info-section">
+                                    <h5>基本信息</h5>
+                                    <div class="info-grid">
+                                        <div class="info-item">
+                                            <span class="info-label">类型</span>
+                                            <span class="info-value" id="modalResourceType">-</span>
+                                        </div>
+                                        <div class="info-item">
+                                            <span class="info-label">标签</span>
+                                            <span class="info-value" id="modalResourceTag">-</span>
+                                        </div>
+                                        <div class="info-item">
+                                            <span class="info-label">页面</span>
+                                            <span class="info-value" id="modalResourcePage">-</span>
+                                        </div>
+                                        <div class="info-item">
+                                            <span class="info-label">大小</span>
+                                            <span class="info-value" id="modalResourceSize">-</span>
+                                        </div>
+                                        <div class="info-item">
+                                            <span class="info-label">格式</span>
+                                            <span class="info-value" id="modalResourceFormat">-</span>
+                                        </div>
+                                        <div class="info-item">
+                                            <span class="info-label">来源</span>
+                                            <span class="info-value" id="modalResourceSource">-</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="info-section">
+                                    <h5>使用位置</h5>
+                                    <div class="usage-list" id="modalUsageList">
+                                        <!-- 使用位置列表 -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button class="modal-btn btn-secondary" id="modalReplaceLocal">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                    <polyline points="17 8 12 3 7 8"/>
+                                    <line x1="12" y1="3" x2="12" y2="15"/>
+                                </svg>
+                                本地替换
+                            </button>
+                            <button class="modal-btn btn-ai" id="modalReplaceAI">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                                    <path d="M2 17l10 5 10-5"/>
+                                    <path d="M2 12l10 5 10-5"/>
+                                </svg>
+                                AI替换
+                            </button>
+                            <button class="modal-btn btn-primary" id="modalExport">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                    <polyline points="7 10 12 15 17 10"/>
+                                    <line x1="12" y1="15" x2="12" y2="3"/>
+                                </svg>
+                                导出本地
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 开发选项卡 -->
+                <div class="tab-content" id="development">
+                    <div class="panel-placeholder">
+                        <h3>开发</h3>
+                        <p>开发工具和配置</p>
+                        <p>代码生成和部署设置</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 人格选择弹窗 -->
+    <div class="persona-modal" id="personaModal" style="display: none;">
+        <div class="modal-overlay" id="personaModalOverlay"></div>
+        <div class="persona-modal-content">
+            <div class="persona-modal-header">
+                <div class="persona-modal-title">
+                    <h3>选择员工</h3>
+                    <p class="persona-modal-subtitle">选择合适的员工，AI将会以他们的身份为你出谋划策</p>
+                </div>
+                <button class="persona-modal-close" id="personaModalClose">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"/>
+                        <line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="persona-modal-body">
+                <div class="persona-grid" id="personaGrid">
+                    <!-- 人物卡片将通过JS动态生成 -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>
