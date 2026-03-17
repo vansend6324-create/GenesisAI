@@ -2011,7 +2011,29 @@ document.addEventListener('DOMContentLoaded', function() {
                 });
             });
         }
+
+        // 上传弹窗事件绑定
+        const uploadModalClose = document.getElementById('uploadModalClose');
+        const uploadModalCancel = document.getElementById('uploadModalCancel');
+        const uploadModalConfirm = document.getElementById('uploadModalConfirm');
+        const uploadModalOverlay = document.getElementById('uploadModalOverlay');
+        
+        if (uploadModalClose) {
+            uploadModalClose.addEventListener('click', closeUploadModal);
+        }
+        if (uploadModalCancel) {
+            uploadModalCancel.addEventListener('click', closeUploadModal);
+        }
+        if (uploadModalConfirm) {
+            uploadModalConfirm.addEventListener('click', confirmUpload);
+        }
+        if (uploadModalOverlay) {
+            uploadModalOverlay.addEventListener('click', closeUploadModal);
+        }
     }
+
+    // 当前正在处理的资源（用于上传弹窗）
+    let currentUploadResource = null;
 
     // 处理资源操作按钮
     function handleResourceAction(action, id) {
@@ -2020,31 +2042,13 @@ document.addEventListener('DOMContentLoaded', function() {
 
         switch(action) {
             case 'local':
-                // 本地替换
-                const input = document.createElement('input');
-                input.type = 'file';
-                input.accept = resource.type === 'music' ? 'audio/*' : 'image/*';
-                input.onchange = function(e) {
-                    const file = e.target.files[0];
-                    if (file) {
-                        resource.name = file.name;
-                        resource.size = formatFileSize(file.size);
-                        resource.format = file.name.split('.').pop().toUpperCase();
-                        resource.source = 'local';
-                        renderResourcesGrid();
-                        showToast(`已替换为本地文件: ${file.name}`);
-                    }
-                };
-                input.click();
+                // 本地替换 - 打开上传弹窗
+                currentUploadResource = resource;
+                openUploadModal(resource);
                 break;
             case 'ai':
-                // AI替换
-                showToast(`正在使用AI重新生成 ${resource.name}...`);
-                setTimeout(() => {
-                    resource.source = 'ai';
-                    renderResourcesGrid();
-                    showToast(`${resource.name} AI生成完成`);
-                }, 2000);
+                // AI替换 - 向对话框发送消息
+                sendAIMessage(resource);
                 break;
             case 'finetune':
                 // 微调
@@ -2057,6 +2061,129 @@ document.addEventListener('DOMContentLoaded', function() {
                     showToast(`${resource.name} 导出成功`);
                 }, 1000);
                 break;
+        }
+    }
+
+    // 打开上传弹窗
+    function openUploadModal(resource) {
+        const modal = document.getElementById('resourceUploadModal');
+        const title = document.getElementById('uploadModalTitle');
+        const dropzone = document.getElementById('uploadDropzone');
+        const fileInput = document.getElementById('uploadFileInput');
+        const previewContainer = document.getElementById('uploadPreviewContainer');
+        
+        if (!modal) return;
+        
+        // 设置标题
+        if (title) {
+            title.textContent = `替换资源 - ${resource.name}`;
+        }
+        
+        // 重置状态
+        if (dropzone) dropzone.style.display = 'flex';
+        if (previewContainer) previewContainer.style.display = 'none';
+        
+        // 显示弹窗
+        modal.style.display = 'flex';
+        
+        // 绑定点击上传区域事件
+        if (dropzone) {
+            dropzone.onclick = () => fileInput?.click();
+        }
+        
+        // 绑定文件选择事件
+        if (fileInput) {
+            fileInput.onchange = (e) => handleFileSelect(e, resource);
+        }
+    }
+
+    // 关闭上传弹窗
+    function closeUploadModal() {
+        const modal = document.getElementById('resourceUploadModal');
+        if (modal) {
+            modal.style.display = 'none';
+        }
+        currentUploadResource = null;
+    }
+
+    // 处理文件选择
+    function handleFileSelect(e, resource) {
+        const file = e.target.files[0];
+        if (!file) return;
+        
+        const dropzone = document.getElementById('uploadDropzone');
+        const previewContainer = document.getElementById('uploadPreviewContainer');
+        const previewImg = document.getElementById('uploadPreviewImg');
+        const fileName = document.getElementById('uploadFileName');
+        const fileSize = document.getElementById('uploadFileSize');
+        
+        // 显示预览
+        if (file.type.startsWith('image/')) {
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                if (previewImg) previewImg.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+        
+        // 更新文件信息
+        if (fileName) fileName.textContent = file.name;
+        if (fileSize) fileSize.textContent = formatFileSize(file.size);
+        
+        // 切换显示
+        if (dropzone) dropzone.style.display = 'none';
+        if (previewContainer) previewContainer.style.display = 'flex';
+        
+        // 保存文件引用
+        currentUploadResource.tempFile = file;
+    }
+
+    // 确认上传
+    function confirmUpload() {
+        if (!currentUploadResource || !currentUploadResource.tempFile) {
+            showToast('请先选择文件');
+            return;
+        }
+        
+        const file = currentUploadResource.tempFile;
+        currentUploadResource.name = file.name;
+        currentUploadResource.size = formatFileSize(file.size);
+        currentUploadResource.format = file.name.split('.').pop().toUpperCase();
+        currentUploadResource.source = 'local';
+        delete currentUploadResource.tempFile;
+        
+        renderResourcesGrid();
+        closeUploadModal();
+        showToast(`已替换为本地文件: ${file.name}`);
+    }
+
+    // 发送AI消息到对话框
+    function sendAIMessage(resource) {
+        let message = '';
+        
+        if (resource.type === 'music') {
+            // 音乐资源：使用音乐风格消息格式
+            message = `帮我按音乐风格和参考图，重新生成 #${resource.name}#`;
+        } else {
+            // 美术资源：使用美术风格消息格式
+            const styleTextarea = document.querySelector('#artStylePreset textarea');
+            const styleDesc = styleTextarea ? styleTextarea.value.trim() : '';
+            
+            message = `帮我按照美术风格`;
+            if (styleDesc) {
+                message += `「${styleDesc}」`;
+            }
+            message += `和参考图，重新生成 #${resource.name}#`;
+        }
+        
+        // 填充到输入框并聚焦
+        if (globalMessageInput) {
+            globalMessageInput.value = message;
+            globalMessageInput.focus();
+            globalMessageInput.style.height = 'auto';
+            globalMessageInput.style.height = Math.min(globalMessageInput.scrollHeight, 120) + 'px';
+            
+            showToast('已生成AI替换消息，请查看对话框');
         }
     }
 
@@ -2606,44 +2733,93 @@ document.addEventListener('DOMContentLoaded', function() {
             });
         });
         
-        // 美术资源卡片点击
-        const artCards = document.querySelectorAll('.resource-card-vertical');
-        artCards.forEach(card => {
-            card.addEventListener('click', function(e) {
-                // 如果点击的是操作按钮
-                if (e.target.closest('.resource-action-btn')) {
+        // 开发面板 - 美术资源卡片按钮事件
+        const devArtGrid = document.getElementById('artItems');
+        if (devArtGrid) {
+            devArtGrid.addEventListener('click', function(e) {
+                const actionBtn = e.target.closest('.resource-action-btn');
+                if (actionBtn) {
                     e.stopPropagation();
-                    const btn = e.target.closest('.resource-action-btn');
-                    if (btn.classList.contains('btn-ai')) {
-                        showToast('AI替换美术资源');
-                    } else if (btn.classList.contains('btn-local')) {
-                        showToast('本地替换美术资源');
+                    const card = actionBtn.closest('.resource-card');
+                    const resourceName = card?.querySelector('.resource-name')?.textContent || '未知资源';
+                    const resourceTag = card?.querySelector('.resource-tag')?.textContent || '';
+                    
+                    // 创建模拟资源对象
+                    const mockResource = {
+                        id: Date.now(),
+                        name: resourceName,
+                        type: 'art',
+                        tag: resourceTag,
+                        format: resourceName.split('.').pop()?.toUpperCase() || 'PNG',
+                        size: card?.querySelector('.resource-specs')?.textContent?.split('·')[1]?.trim() || '0KB',
+                        source: 'local'
+                    };
+                    
+                    if (actionBtn.classList.contains('btn-ai')) {
+                        // AI替换 - 发送消息到对话框
+                        sendAIMessage(mockResource);
+                    } else if (actionBtn.classList.contains('btn-local')) {
+                        // 本地替换 - 打开上传弹窗
+                        currentUploadResource = mockResource;
+                        openUploadModal(mockResource);
+                    } else if (actionBtn.classList.contains('btn-finetune')) {
+                        showToast(`打开 ${resourceName} 微调面板`);
+                    } else if (actionBtn.classList.contains('btn-export')) {
+                        showToast(`正在导出 ${resourceName}...`);
                     }
                     return;
                 }
                 
                 // 切换选中状态
-                artCards.forEach(c => c.classList.remove('selected'));
-                this.classList.add('selected');
+                const card = e.target.closest('.resource-card');
+                if (card) {
+                    devArtGrid.querySelectorAll('.resource-card').forEach(c => c.classList.remove('selected'));
+                    card.classList.add('selected');
+                }
             });
-        });
+        }
         
-        // 音乐资源项点击
-        const musicItems = document.querySelectorAll('.music-item-vertical');
-        musicItems.forEach(item => {
-            item.addEventListener('click', function(e) {
-                // 如果点击的是操作按钮
-                if (e.target.closest('.music-action-btn')) {
+        // 开发面板 - 音乐资源项按钮事件
+        const devMusicList = document.getElementById('musicItems');
+        if (devMusicList) {
+            devMusicList.addEventListener('click', function(e) {
+                const actionBtn = e.target.closest('.music-action-btn');
+                if (actionBtn) {
                     e.stopPropagation();
-                    showToast('AI替换音乐资源');
+                    const item = actionBtn.closest('.music-item-vertical');
+                    const resourceName = item?.querySelector('.music-name-vertical')?.textContent || '未知资源';
+                    const resourceTag = item?.querySelector('.music-tag')?.textContent || '';
+                    
+                    // 创建模拟资源对象
+                    const mockResource = {
+                        id: Date.now(),
+                        name: resourceName,
+                        type: 'music',
+                        tag: resourceTag,
+                        format: resourceName.split('.').pop()?.toUpperCase() || 'MP3',
+                        size: item?.querySelector('.music-meta-vertical span')?.textContent?.split('·')[1]?.trim() || '0KB',
+                        source: 'local'
+                    };
+                    
+                    if (actionBtn.title === 'AI替换') {
+                        // AI替换 - 发送消息到对话框
+                        sendAIMessage(mockResource);
+                    } else if (actionBtn.title === '本地替换') {
+                        // 本地替换 - 打开上传弹窗
+                        currentUploadResource = mockResource;
+                        openUploadModal(mockResource);
+                    }
                     return;
                 }
                 
                 // 切换选中状态
-                musicItems.forEach(i => i.classList.remove('selected'));
-                this.classList.add('selected');
+                const item = e.target.closest('.music-item-vertical');
+                if (item) {
+                    devMusicList.querySelectorAll('.music-item-vertical').forEach(i => i.classList.remove('selected'));
+                    item.classList.add('selected');
+                }
             });
-        });
+        }
 
         // 文件夹展开/折叠
         const folderHeaders = document.querySelectorAll('.folder-header');
@@ -2723,11 +2899,26 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // ==================== 策划聊天页AI功能按钮 ====================
     
-    // AI润色按钮 - 显示提示框
+    // AI润色按钮 - 发送消息到对话框
     const aiPolishBtn = document.getElementById('aiPolishBtn');
     if (aiPolishBtn) {
         aiPolishBtn.addEventListener('click', function() {
-            showToast('我们将使用AI润色你的游戏简介');
+            // 获取主策名称
+            const designPersonaCard = document.getElementById('designPersonaCard');
+            const personaName = designPersonaCard?.querySelector('.persona-name')?.textContent || '宫本茂型';
+            
+            // 构建消息
+            const message = `帮我以 #${personaName}#的风格，润色游戏简介`;
+            
+            // 填充到输入框并聚焦
+            if (globalMessageInput) {
+                globalMessageInput.value = message;
+                globalMessageInput.focus();
+                globalMessageInput.style.height = 'auto';
+                globalMessageInput.style.height = Math.min(globalMessageInput.scrollHeight, 120) + 'px';
+                
+                showToast('已生成AI润色消息，请查看对话框');
+            }
         });
     }
     
