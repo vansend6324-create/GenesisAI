@@ -46,6 +46,41 @@ document.addEventListener('DOMContentLoaded', function() {
             // 添加当前激活状态
             this.classList.add('active');
             document.getElementById(tabId).classList.add('active');
+            
+            // 如果切换到美术或音乐标签，渲染对应资源
+            if (tabId === 'art' || tabId === 'music') {
+                currentSubTab = tabId;
+                currentFilter.type = 'all';
+                
+                // 显示/隐藏对应的筛选和列表
+                const artGrid = document.getElementById('artGrid');
+                const musicList = document.getElementById('musicList');
+                const artFilter = document.getElementById('artFilter');
+                const musicFilter = document.getElementById('musicFilter');
+                
+                if (artGrid && musicList && artFilter && musicFilter) {
+                    if (tabId === 'art') {
+                        artGrid.classList.add('active');
+                        musicList.classList.remove('active');
+                        artFilter.classList.add('active');
+                        musicFilter.classList.remove('active');
+                    } else {
+                        artGrid.classList.remove('active');
+                        musicList.classList.add('active');
+                        artFilter.classList.remove('active');
+                        musicFilter.classList.add('active');
+                    }
+                    
+                    // 重置筛选按钮状态
+                    document.querySelectorAll('.resources-type-filter').forEach(filter => {
+                        filter.querySelectorAll('.type-filter-btn').forEach((btn, idx) => {
+                            btn.classList.toggle('active', idx === 0);
+                        });
+                    });
+                    
+                    renderResourcesByType();
+                }
+            }
         });
     });
 
@@ -1590,53 +1625,62 @@ document.addEventListener('DOMContentLoaded', function() {
         { id: 6, name: '商店图标集.png', type: 'art', tag: 'icon', page: 'shop', size: '890KB', format: 'PNG', source: 'local', status: 'used', usage: ['商店页'] },
         { id: 7, name: '战斗音效组.mp3', type: 'music', tag: 'sfx', page: 'game', size: '2.8MB', format: 'MP3', source: 'ai', status: 'used', usage: ['游戏页'] },
         { id: 8, name: '角色头像框.png', type: 'art', tag: 'ui', page: 'home', size: '456KB', format: 'PNG', source: 'local', status: 'unused', usage: [] },
-        { id: 9, name: '胜利特效.png', type: 'art', tag: 'effect', page: 'game', size: '1.2MB', format: 'PNG', source: 'ai', status: 'ai', usage: [] },
+        { id: 9, name: '胜利特效.png', type: 'art', tag: 'effect', page: 'game', size: '1.2MB', format: 'PNG', source: 'ai', status: 'used', usage: [] },
         { id: 10, name: '设置页背景.png', type: 'art', tag: 'background', page: 'settings', size: '1.5MB', format: 'PNG', source: 'local', status: 'used', usage: ['设置页'] },
         { id: 11, name: '金币图标.png', type: 'art', tag: 'icon', page: 'shop', size: '234KB', format: 'PNG', source: 'ai', status: 'used', usage: ['商店页', '游戏页'] },
         { id: 12, name: '道具图标集.png', type: 'art', tag: 'icon', page: 'shop', size: '1.1MB', format: 'PNG', source: 'local', status: 'used', usage: ['商店页'] },
         { id: 13, name: '游戏背景乐.mp3', type: 'music', tag: 'bgm', page: 'game', size: '5.6MB', format: 'MP3', source: 'ai', status: 'used', usage: ['游戏页'] },
         { id: 14, name: '失败音效.wav', type: 'music', tag: 'sfx', page: 'game', size: '234KB', format: 'WAV', source: 'local', status: 'used', usage: ['游戏页'] },
-        { id: 15, name: '角色待机动画.png', type: 'art', tag: 'character', page: 'game', size: '2.3MB', format: 'PNG', source: 'ai', status: 'ai', usage: [] },
+        { id: 15, name: '角色待机动画.png', type: 'art', tag: 'character', page: 'game', size: '2.3MB', format: 'PNG', source: 'ai', status: 'used', usage: [] },
         { id: 16, name: '弹窗UI.png', type: 'art', tag: 'ui', page: 'unassigned', size: '678KB', format: 'PNG', source: 'local', status: 'unused', usage: [] },
         { id: 17, name: '升级特效.png', type: 'art', tag: 'effect', page: 'game', size: '890KB', format: 'PNG', source: 'ai', status: 'used', usage: ['游戏页'] },
-        { id: 18, name: '菜单背景音乐.mp3', type: 'music', tag: 'bgm', page: 'settings', size: '3.4MB', format: 'MP3', source: 'local', status: 'used', usage: ['设置页'] }
+        { id: 18, name: '菜单背景音乐.mp3', type: 'music', tag: 'bgm', page: 'settings', size: '3.4MB', format: 'MP3', source: 'local', status: 'used', usage: ['设置页'] },
+        { id: 19, name: '关卡开始音乐.mp3', type: 'music', tag: 'bgm', page: 'game', size: '3.8MB', format: 'MP3', source: 'ai', status: 'used', usage: ['游戏页'] },
+        { id: 20, name: '获得道具音效.mp3', type: 'music', tag: 'sfx', page: 'game', size: '128KB', format: 'MP3', source: 'local', status: 'used', usage: ['游戏页'] },
+        { id: 21, name: '商店背景音乐.mp3', type: 'music', tag: 'bgm', page: 'shop', size: '4.5MB', format: 'MP3', source: 'ai', status: 'used', usage: ['商店页'] },
+        { id: 22, name: '打开背包音效.wav', type: 'music', tag: 'sfx', page: 'game', size: '89KB', format: 'WAV', source: 'local', status: 'used', usage: ['游戏页'] },
+        { id: 23, name: '剧情背景音乐.mp3', type: 'music', tag: 'bgm', page: 'story', size: '6.2MB', format: 'MP3', source: 'ai', status: 'used', usage: ['剧情页'] },
+        { id: 24, name: '抽奖音效.wav', type: 'music', tag: 'sfx', page: 'gacha', size: '256KB', format: 'WAV', source: 'ai', status: 'used', usage: ['抽卡页'] }
     ];
 
     // 资源管理状态
+    let currentSubTab = 'art'; // 'art' 或 'music'
     let currentFilter = { type: 'all' };
     let selectedResources = new Set();
     let isBatchMode = false;
 
     // 初始化资源管理
     function initResourcesManager() {
-        renderResourcesGrid();
+        renderResourcesByType();
         bindResourceEvents();
     }
 
-    // 渲染资源网格
-    function renderResourcesGrid() {
-        const grid = document.getElementById('resourcesGrid');
+    // 根据当前子标签渲染资源
+    function renderResourcesByType() {
+        if (currentSubTab === 'art') {
+            renderArtGrid();
+        } else {
+            renderMusicList();
+        }
+        updateResourceCount();
+    }
+
+    // 渲染美术资源网格
+    function renderArtGrid() {
+        const grid = document.getElementById('artGrid');
         if (!grid) return;
 
-        const filteredResources = filterResources(resourcesData);
+        const artResources = resourcesData.filter(r => r.type === 'art' && (currentFilter.type === 'all' || r.tag === currentFilter.type));
         
-        grid.innerHTML = filteredResources.map(resource => `
-            <div class="resource-card ${selectedResources.has(resource.id) ? 'selected' : ''}" data-id="${resource.id}">
-                <div class="resource-preview ${resource.type === 'music' ? 'audio-preview' : ''}">
-                    ${resource.type === 'music' ? `
-                        <div class="audio-waveform">
-                            <div class="wave-bar"></div>
-                            <div class="wave-bar"></div>
-                            <div class="wave-bar"></div>
-                            <div class="wave-bar"></div>
-                            <div class="wave-bar"></div>
-                        </div>
-                    ` : `<span class="resource-icon">${getResourceIcon(resource.tag)}</span>`}
+        grid.innerHTML = artResources.map(resource => `
+            <div class="resource-card" data-id="${resource.id}">
+                <div class="resource-preview">
+                    <div class="default-thumbnail"></div>
                 </div>
                 <div class="resource-info">
                     <div class="resource-name">${resource.name}</div>
                     <div class="resource-meta">
-                        <span class="resource-specs">${getResourceSpecs(resource)}</span>
+                        <span class="resource-specs">${resource.format} · ${resource.size}</span>
                     </div>
                 </div>
                 <div class="resource-actions">
@@ -1674,27 +1718,76 @@ document.addEventListener('DOMContentLoaded', function() {
                 </div>
             </div>
         `).join('');
+    }
 
-        // 更新总数
+    // 渲染音乐资源列表
+    function renderMusicList() {
+        const list = document.getElementById('musicList');
+        if (!list) return;
+
+        const musicResources = resourcesData.filter(r => r.type === 'music' && (currentFilter.type === 'all' || r.tag === currentFilter.type));
+        
+        list.innerHTML = musicResources.map(resource => `
+            <div class="music-item" data-id="${resource.id}">
+                <div class="music-waveform">
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                </div>
+                <div class="music-info">
+                    <div class="music-name">${resource.name}</div>
+                    <div class="music-meta">
+                        ${resource.format} · ${resource.size}
+                        <span class="music-tag ${resource.tag}">${getTagLabel(resource.tag)}</span>
+                    </div>
+                </div>
+                <div class="music-actions">
+                    <button class="music-action-btn" data-action="local" data-id="${resource.id}" title="本地替换">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="17 8 12 3 7 8"/>
+                            <line x1="12" y1="3" x2="12" y2="15"/>
+                        </svg>
+                    </button>
+                    <button class="music-action-btn" data-action="ai" data-id="${resource.id}" title="AI替换">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                            <path d="M2 17l10 5 10-5"/>
+                            <path d="M2 12l10 5 10-5"/>
+                        </svg>
+                    </button>
+                    <button class="music-action-btn" data-action="finetune" data-id="${resource.id}" title="微调">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                        </svg>
+                    </button>
+                    <button class="music-action-btn" data-action="export" data-id="${resource.id}" title="导出">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="7 10 12 15 17 10"/>
+                            <line x1="12" y1="15" x2="12" y2="3"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    // 更新资源计数
+    function updateResourceCount() {
         const countEl = document.getElementById('totalResourceCount');
-        if (countEl) countEl.textContent = filteredResources.length;
-    }
-
-    // 获取资源规格信息
-    function getResourceSpecs(resource) {
-        if (resource.type === 'music') {
-            return `${resource.format} · ${resource.size}`;
+        if (!countEl) return;
+        
+        if (currentSubTab === 'art') {
+            const artCount = resourcesData.filter(r => r.type === 'art' && (currentFilter.type === 'all' || r.tag === currentFilter.type)).length;
+            countEl.textContent = artCount;
+        } else {
+            const musicCount = resourcesData.filter(r => r.type === 'music' && (currentFilter.type === 'all' || r.tag === currentFilter.type)).length;
+            countEl.textContent = musicCount;
         }
-        return `${resource.format} · ${resource.size}`;
-    }
-
-    // 获取资源图标
-    function getResourceIcon(tag) {
-        const icons = {
-            ui: '🎨', character: '👤', background: '🖼️', effect: '✨', icon: '🎯',
-            bgm: '🎵', sfx: '🔊'
-        };
-        return icons[tag] || '📄';
     }
 
     // 获取标签显示文本
@@ -1706,31 +1799,89 @@ document.addEventListener('DOMContentLoaded', function() {
         return labels[tag] || tag;
     }
 
-    // 筛选资源
-    function filterResources(resources) {
-        return resources.filter(r => {
-            if (currentFilter.type !== 'all' && r.tag !== currentFilter.type) return false;
-            return true;
-        });
+    // 获取标签显示文本
+    function getTagLabel(tag) {
+        const labels = {
+            ui: 'UI', character: '角色', background: '背景', effect: '特效', icon: '图标',
+            bgm: 'BGM', sfx: '音效'
+        };
+        return labels[tag] || tag;
     }
 
     // 绑定资源相关事件
     function bindResourceEvents() {
-        // 资源类型筛选按钮事件
-        const typeFilterBtns = document.querySelectorAll('.type-filter-btn');
-        typeFilterBtns.forEach(btn => {
+        // 子标签切换事件
+        const subTabBtns = document.querySelectorAll('.sub-tab-btn');
+        subTabBtns.forEach(btn => {
             btn.addEventListener('click', function() {
-                typeFilterBtns.forEach(b => b.classList.remove('active'));
+                subTabBtns.forEach(b => b.classList.remove('active'));
                 this.classList.add('active');
-                currentFilter.type = this.dataset.type;
-                renderResourcesGrid();
+                currentSubTab = this.dataset.subtab;
+                currentFilter.type = 'all'; // 重置筛选
+                
+                // 切换显示内容
+                const artGrid = document.getElementById('artGrid');
+                const musicList = document.getElementById('musicList');
+                const artFilter = document.getElementById('artFilter');
+                const musicFilter = document.getElementById('musicFilter');
+                const artStylePreset = document.getElementById('artStylePreset');
+                const musicStylePreset = document.getElementById('musicStylePreset');
+                
+                if (currentSubTab === 'art') {
+                    artGrid.style.display = 'grid';
+                    musicList.style.display = 'none';
+                    artFilter.style.display = 'flex';
+                    musicFilter.style.display = 'none';
+                    if (artStylePreset) artStylePreset.style.display = 'block';
+                    if (musicStylePreset) musicStylePreset.style.display = 'none';
+                } else {
+                    artGrid.style.display = 'none';
+                    musicList.style.display = 'flex';
+                    artFilter.style.display = 'none';
+                    musicFilter.style.display = 'flex';
+                    if (artStylePreset) artStylePreset.style.display = 'none';
+                    if (musicStylePreset) musicStylePreset.style.display = 'block';
+                }
+                
+                // 重置筛选按钮状态
+                document.querySelectorAll('.resources-type-filter').forEach(filter => {
+                    filter.querySelectorAll('.type-filter-btn').forEach((btn, idx) => {
+                        btn.classList.toggle('active', idx === 0);
+                    });
+                });
+                
+                renderResourcesByType();
             });
         });
 
-        // 资源卡片点击事件（事件委托）
-        const grid = document.getElementById('resourcesGrid');
-        if (grid) {
-            grid.addEventListener('click', function(e) {
+        // 美术资源类型筛选按钮事件
+        const artFilterBtns = document.querySelectorAll('#artFilter .type-filter-btn');
+        artFilterBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                artFilterBtns.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                currentFilter.type = this.dataset.type;
+                renderArtGrid();
+                updateResourceCount();
+            });
+        });
+
+        // 音乐资源类型筛选按钮事件
+        const musicFilterBtns = document.querySelectorAll('#musicFilter .type-filter-btn');
+        musicFilterBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                musicFilterBtns.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                currentFilter.type = this.dataset.type;
+                renderMusicList();
+                updateResourceCount();
+            });
+        });
+
+        // 美术资源卡片点击事件（事件委托）
+        const artGrid = document.getElementById('artGrid');
+        if (artGrid) {
+            artGrid.addEventListener('click', function(e) {
                 const actionBtn = e.target.closest('.resource-action-btn');
                 if (actionBtn) {
                     e.stopPropagation();
@@ -1744,7 +1895,27 @@ document.addEventListener('DOMContentLoaded', function() {
                 if (!card) return;
 
                 const id = parseInt(card.dataset.id);
-                // 点击卡片打开详情
+                openResourceDetail(id);
+            });
+        }
+
+        // 音乐资源列表点击事件（事件委托）
+        const musicList = document.getElementById('musicList');
+        if (musicList) {
+            musicList.addEventListener('click', function(e) {
+                const actionBtn = e.target.closest('.music-action-btn');
+                if (actionBtn) {
+                    e.stopPropagation();
+                    const action = actionBtn.dataset.action;
+                    const id = parseInt(actionBtn.dataset.id);
+                    handleResourceAction(action, id);
+                    return;
+                }
+
+                const item = e.target.closest('.music-item');
+                if (!item) return;
+
+                const id = parseInt(item.dataset.id);
                 openResourceDetail(id);
             });
         }
@@ -1783,7 +1954,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         };
                         resourcesData.push(newResource);
                     });
-                    renderResourcesGrid();
+                    renderResourcesByType();
                     showToast(`已上传 ${files.length} 个资源`);
                 };
                 input.click();
@@ -2039,6 +2210,18 @@ document.addEventListener('DOMContentLoaded', function() {
             { id: 'shore', name: '霍华德·肖', title: '中古史诗派', desc: '加拿大作曲家，中古史诗风格大师', works: '《指环王》《霍比特人》', color: 'linear-gradient(135deg, #27ae60 0%, #1e8449 100%)', icon: 'M9 18V5l12-2v13' },
             { id: 'uematsu', name: '植松伸夫', title: '游戏旋律派', desc: '日本游戏音乐大师，FF系列御用作曲家', works: '《最终幻想》系列', color: 'linear-gradient(135deg, #3498db 0%, #2980b9 100%)', icon: 'M9 18V5l12-2v13' },
             { id: 'shimomura', name: '下村阳子', title: '多元融合派', desc: '日本女性作曲家，风格多元融合', works: '《王国之心》《街头霸王2》', color: 'linear-gradient(135deg, #e84393 0%, #d63031 100%)', icon: 'M9 18V5l12-2v13' }
+        ],
+        dev: [
+            { id: 'torvalds', name: '林纳斯·托瓦兹', title: '简洁高效派', desc: 'Linux之父，追求代码的优雅与性能', works: 'Linux内核、Git版本控制', color: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)', icon: 'M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z' },
+            { id: 'gates', name: '比尔·盖茨', title: '商业工程派', desc: '微软创始人，将商业思维与工程技术完美结合', works: 'Windows操作系统、.NET框架', color: 'linear-gradient(135deg, #00b894 0%, #00cec9 100%)', icon: 'M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z' },
+            { id: 'gosling', name: '詹姆斯·高斯林', title: '稳健架构派', desc: 'Java之父，注重代码的健壮性和跨平台能力', works: 'Java语言、Java虚拟机', color: 'linear-gradient(135deg, #e17055 0%, #d63031 100%)', icon: 'M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z' },
+            { id: 'rossum', name: '吉多·范罗苏姆', title: '简洁优雅派', desc: 'Python之父，追求代码的可读性和简洁性', works: 'Python语言、Python标准库', color: 'linear-gradient(135deg, #f1c40f 0%, #f39c12 100%)', icon: 'M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z' },
+            { id: 'stroustrup', name: '比雅尼·斯特劳斯特鲁普', title: '系统抽象派', desc: 'C++之父，在系统级性能和高级抽象间取得平衡', works: 'C++语言、C++标准库', color: 'linear-gradient(135deg, #3498db 0%, #2980b9 100%)', icon: 'M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z' },
+            { id: 'matsumoto', name: '松本行弘', title: '以人为本派', desc: 'Ruby之父，追求程序员的快乐和开发效率', works: 'Ruby语言、Ruby on Rails', color: 'linear-gradient(135deg, #e74c3c 0%, #c0392b 100%)', icon: 'M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z' },
+            { id: 'hejlsberg', name: '安德斯·海尔斯伯格', title: '类型安全派', desc: 'C#和TypeScript之父，注重类型安全和开发工具', works: 'C#、TypeScript、Delphi', color: 'linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%)', icon: 'M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z' },
+            { id: 'ritchie', name: '丹尼斯·里奇', title: '底层系统派', desc: 'C语言之父，现代编程语言的奠基人', works: 'C语言、Unix操作系统', color: 'linear-gradient(135deg, #34495e 0%, #2c3e50 100%)', icon: 'M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z' },
+            { id: 'brendan', name: '布兰登·艾克', title: '快速原型派', desc: 'JavaScript之父，注重快速开发和动态特性', works: 'JavaScript语言、Mozilla浏览器', color: 'linear-gradient(135deg, #f39c12 0%, #e67e22 100%)', icon: 'M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z' },
+            { id: 'kay', name: '艾伦·凯', title: '面向对象派', desc: 'Smalltalk之父，面向对象编程的先驱', works: 'Smalltalk语言、图形用户界面', color: 'linear-gradient(135deg, #1abc9c 0%, #16a085 100%)', icon: 'M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z' }
         ]
     };
 
@@ -2052,16 +2235,23 @@ document.addEventListener('DOMContentLoaded', function() {
         replaceBtns.forEach(btn => {
             btn.addEventListener('click', function() {
                 const card = this.closest('.persona-card');
-                const section = card.closest('.settings-section');
-                const title = section.querySelector('.section-title').textContent;
                 
-                // 确定人格类型
-                if (title.includes('策划')) {
-                    currentPersonaType = 'planning';
-                } else if (title.includes('美术')) {
-                    currentPersonaType = 'art';
-                } else if (title.includes('音频')) {
-                    currentPersonaType = 'audio';
+                // 优先从data属性获取人格类型
+                const personaType = this.dataset.personaType;
+                if (personaType) {
+                    currentPersonaType = personaType;
+                } else {
+                    // 兼容旧逻辑：从section标题判断
+                    const section = card.closest('.settings-section');
+                    const title = section.querySelector('.section-title').textContent;
+                    
+                    if (title.includes('策划')) {
+                        currentPersonaType = 'planning';
+                    } else if (title.includes('美术')) {
+                        currentPersonaType = 'art';
+                    } else if (title.includes('音频')) {
+                        currentPersonaType = 'audio';
+                    }
                 }
                 
                 currentPersonaCard = card;
@@ -2169,6 +2359,27 @@ document.addEventListener('DOMContentLoaded', function() {
     // 初始化人格选择
     initPersonaSelector();
     
+    // 绑定设定页跳转按钮事件
+    const gotoBtns = document.querySelectorAll('.goto-btn');
+    gotoBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+            const targetTab = this.dataset.goto;
+            
+            // 切换到目标标签页
+            panelTabs.forEach(t => {
+                t.classList.remove('active');
+                if (t.dataset.tab === targetTab) {
+                    t.classList.add('active');
+                }
+            });
+            
+            tabContents.forEach(content => {
+                content.classList.remove('active');
+            });
+            document.getElementById(targetTab).classList.add('active');
+        });
+    });
+    
     // 绑定事件
     if (uploadDocBtn) {
         uploadDocBtn.addEventListener('click', uploadDocument);
@@ -2218,4 +2429,688 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     `;
     document.head.appendChild(toastStyle);
+
+    // ==================== 页面编辑器功能 ====================
+    
+    // 页面数据
+    const pageContents = {
+        home: `
+            <div class="demo-home">
+                <div class="demo-header">游戏首页</div>
+                <div class="demo-btn">开始游戏</div>
+                <div class="demo-btn">设置</div>
+            </div>
+        `,
+        game: `
+            <div class="demo-game">
+                <div class="demo-header">游戏界面</div>
+                <div class="game-board">🎮</div>
+                <div class="demo-btn">暂停</div>
+            </div>
+        `,
+        shop: `
+            <div class="demo-home">
+                <div class="demo-header">商店</div>
+                <div class="demo-shop">
+                    <div class="shop-item">
+                        <div class="shop-icon">💎</div>
+                        <span>钻石 ×100</span>
+                    </div>
+                    <div class="shop-item">
+                        <div class="shop-icon">⚡</div>
+                        <span>体力 ×50</span>
+                    </div>
+                    <div class="shop-item">
+                        <div class="shop-icon">🎁</div>
+                        <span>礼包</span>
+                    </div>
+                </div>
+            </div>
+        `,
+        settings: `
+            <div class="demo-home">
+                <div class="demo-header">设置</div>
+                <div class="demo-settings">
+                    <div class="setting-item">
+                        <span>音效</span>
+                        <span>开</span>
+                    </div>
+                    <div class="setting-item">
+                        <span>音乐</span>
+                        <span>开</span>
+                    </div>
+                    <div class="setting-item">
+                        <span>通知</span>
+                        <span>关</span>
+                    </div>
+                </div>
+            </div>
+        `,
+        login: `
+            <div class="demo-login">
+                <div class="login-logo">🎮</div>
+                <div class="login-input">用户名</div>
+                <div class="login-input">密码</div>
+                <div class="demo-btn">登录</div>
+            </div>
+        `,
+        loading: `
+            <div class="demo-loading">
+                <div class="loading-spinner"></div>
+                <div class="loading-text">加载中...</div>
+            </div>
+        `
+    };
+
+    // 初始化页面编辑器
+    function initPageEditor() {
+        // 分辨率下拉
+        const resolutionDropdown = document.getElementById('resolutionDropdown');
+        const resolutionBtn = resolutionDropdown?.querySelector('.toolbar-dropdown-btn');
+        const resolutionMenu = document.getElementById('resolutionMenu');
+        
+        if (resolutionDropdown && resolutionBtn && resolutionMenu) {
+            resolutionBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                closeAllDropdowns();
+                resolutionDropdown.classList.toggle('show');
+            });
+
+            resolutionMenu.querySelectorAll('.dropdown-item').forEach(item => {
+                item.addEventListener('click', function() {
+                    const w = this.dataset.w;
+                    const h = this.dataset.h;
+                    resolutionBtn.querySelector('.resolution-text').textContent = `${w} × ${h}`;
+                    resolutionDropdown.classList.remove('show');
+                    updatePhoneSize(w, h);
+                    showToast(`分辨率已切换: ${w}×${h}`);
+                });
+            });
+        }
+
+        // 导出下拉
+        const exportDropdown = document.getElementById('exportDropdown');
+        const exportBtn = document.getElementById('exportBtn');
+        const exportMenu = document.getElementById('exportMenu');
+        
+        if (exportDropdown && exportBtn && exportMenu) {
+            exportBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                closeAllDropdowns();
+                exportDropdown.classList.toggle('show');
+            });
+
+            exportMenu.querySelectorAll('.dropdown-item').forEach(item => {
+                item.addEventListener('click', function() {
+                    exportDropdown.classList.remove('show');
+                    showToast(`正在${this.textContent}...`);
+                });
+            });
+        }
+
+        // 运行按钮
+        const runBtn = document.getElementById('runBtn');
+        if (runBtn) {
+            runBtn.addEventListener('click', function() {
+                showToast('正在运行预览...');
+            });
+        }
+
+        // 新建页面按钮
+        const newPageBtn = document.getElementById('newPageBtn');
+        if (newPageBtn) {
+            newPageBtn.addEventListener('click', function() {
+                showToast('新建页面功能');
+            });
+        }
+
+        // 资源面板Tab切换
+        const panelTabBtns = document.querySelectorAll('.panel-tab-btn');
+        const devPanelContents = document.querySelectorAll('.dev-panel-content');
+        
+        panelTabBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                const tabId = this.dataset.panelTab;
+                
+                // 移除所有激活状态
+                panelTabBtns.forEach(b => b.classList.remove('active'));
+                devPanelContents.forEach(c => c.classList.remove('active'));
+                
+                // 激活当前Tab
+                this.classList.add('active');
+                document.getElementById('panel-' + tabId).classList.add('active');
+            });
+        });
+
+        // 页面列表点击
+        const pageCards = document.querySelectorAll('.page-card');
+        pageCards.forEach(card => {
+            card.addEventListener('click', function(e) {
+                // 如果点击的是AI按钮，不切换页面
+                if (e.target.closest('.card-action')) {
+                    e.stopPropagation();
+                    showToast('AI替换模板');
+                    return;
+                }
+                
+                const page = this.dataset.page;
+                
+                // 移除所有激活状态
+                pageCards.forEach(p => p.classList.remove('active'));
+                
+                // 激活当前页面
+                this.classList.add('active');
+                
+                // 更新预览内容
+                updatePreview(page);
+            });
+        });
+        
+        // 美术资源卡片点击
+        const artCards = document.querySelectorAll('.resource-card-vertical');
+        artCards.forEach(card => {
+            card.addEventListener('click', function(e) {
+                // 如果点击的是操作按钮
+                if (e.target.closest('.resource-action-btn')) {
+                    e.stopPropagation();
+                    const btn = e.target.closest('.resource-action-btn');
+                    if (btn.classList.contains('btn-ai')) {
+                        showToast('AI替换美术资源');
+                    } else if (btn.classList.contains('btn-local')) {
+                        showToast('本地替换美术资源');
+                    }
+                    return;
+                }
+                
+                // 切换选中状态
+                artCards.forEach(c => c.classList.remove('selected'));
+                this.classList.add('selected');
+            });
+        });
+        
+        // 音乐资源项点击
+        const musicItems = document.querySelectorAll('.music-item-vertical');
+        musicItems.forEach(item => {
+            item.addEventListener('click', function(e) {
+                // 如果点击的是操作按钮
+                if (e.target.closest('.music-action-btn')) {
+                    e.stopPropagation();
+                    showToast('AI替换音乐资源');
+                    return;
+                }
+                
+                // 切换选中状态
+                musicItems.forEach(i => i.classList.remove('selected'));
+                this.classList.add('selected');
+            });
+        });
+
+        // 文件夹展开/折叠
+        const folderHeaders = document.querySelectorAll('.folder-header');
+        folderHeaders.forEach(header => {
+            header.addEventListener('click', function() {
+                const folder = this.parentElement;
+                folder.classList.toggle('collapsed');
+            });
+        });
+
+        // 点击外部关闭下拉
+        document.addEventListener('click', function() {
+            closeAllDropdowns();
+        });
+    }
+
+    // 关闭所有下拉菜单
+    function closeAllDropdowns() {
+        document.querySelectorAll('.toolbar-dropdown').forEach(d => {
+            d.classList.remove('show');
+        });
+    }
+
+    // 更新预览内容
+    function updatePreview(page) {
+        const screenContent = document.getElementById('screenContent');
+        if (screenContent && pageContents[page]) {
+            screenContent.innerHTML = pageContents[page];
+        }
+    }
+
+    // 更新手机尺寸
+    function updatePhoneSize(w, h) {
+        const phoneFrame = document.getElementById('phoneFrame');
+        if (phoneFrame) {
+            // 根据分辨率调整显示比例，保持在大预览区内的合适大小
+            const maxWidth = 400;
+            const maxHeight = 750;
+            const ratio = Math.min(maxWidth / w, maxHeight / h, 1);
+            
+            phoneFrame.style.width = `${w * ratio * 0.75}px`;
+            phoneFrame.style.height = `${h * ratio * 0.75}px`;
+        }
+    }
+
+    // 显示提示
+    function showToast(message) {
+        const existingToast = document.querySelector('.page-editor-toast');
+        if (existingToast) {
+            existingToast.remove();
+        }
+
+        const toast = document.createElement('div');
+        toast.className = 'page-editor-toast';
+        toast.textContent = message;
+        toast.style.cssText = `
+            position: fixed;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #2D2F33;
+            color: #C9C9C9;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-size: 13px;
+            z-index: 3000;
+            animation: fadeInUp 0.3s ease;
+            border: 1px solid #3A3C40;
+        `;
+        document.body.appendChild(toast);
+
+        setTimeout(() => {
+            toast.style.animation = 'fadeOut 0.3s ease';
+            setTimeout(() => toast.remove(), 300);
+        }, 2000);
+    }
+
+    // ==================== 策划聊天页AI功能按钮 ====================
+    
+    // AI润色按钮 - 显示提示框
+    const aiPolishBtn = document.getElementById('aiPolishBtn');
+    if (aiPolishBtn) {
+        aiPolishBtn.addEventListener('click', function() {
+            showToast('我们将使用AI润色你的游戏简介');
+        });
+    }
+    
+    // AI转方案按钮 - 在聊天框预填写文本
+    const aiConvertBtn = document.getElementById('aiConvertBtn');
+    if (aiConvertBtn) {
+        aiConvertBtn.addEventListener('click', function() {
+            if (globalMessageInput) {
+                globalMessageInput.value = '@宫本茂 请帮我将游戏简介转成游戏策划案';
+                globalMessageInput.focus();
+                globalMessageInput.style.height = 'auto';
+                globalMessageInput.style.height = Math.min(globalMessageInput.scrollHeight, 120) + 'px';
+            }
+        });
+    }
+    
+    // 内容库AI生成按钮 - 在聊天框预填写文本
+    // 注意：aiGenDocBtn 已在第1302行声明，这里直接使用
+    if (aiGenDocBtn) {
+        aiGenDocBtn.addEventListener('click', function() {
+            if (globalMessageInput) {
+                globalMessageInput.value = '@宫本茂 帮我生成以下内容，形成一个markdown文档';
+                globalMessageInput.focus();
+                globalMessageInput.style.height = 'auto';
+                globalMessageInput.style.height = Math.min(globalMessageInput.scrollHeight, 120) + 'px';
+            }
+        });
+    }
+
+    // 初始化风格设定区域展开/收起功能
+    initStyleSectionToggle();
+
+    // 初始化页面编辑器
+    initPageEditor();
+
+    // 初始化玩法弹窗
+    initGameplayModal();
 });
+
+// 风格设定区域展开/收起功能
+function initStyleSectionToggle() {
+    const toggleBtns = document.querySelectorAll('[data-section-toggle]');
+    
+    toggleBtns.forEach(btn => {
+        btn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            const sectionId = this.dataset.sectionToggle;
+            const section = document.getElementById(sectionId);
+            
+            if (section) {
+                const isExpanded = section.dataset.expanded !== 'false';
+                const collapsedInfo = section.querySelector('.collapsed-persona-info');
+                
+                if (isExpanded) {
+                    // 收起
+                    section.dataset.expanded = 'false';
+                    section.classList.add('collapsed');
+                    if (collapsedInfo) {
+                        collapsedInfo.style.display = 'flex';
+                    }
+                } else {
+                    // 展开
+                    section.dataset.expanded = 'true';
+                    section.classList.remove('collapsed');
+                    if (collapsedInfo) {
+                        collapsedInfo.style.display = 'none';
+                    }
+                }
+            }
+        });
+    });
+}
+
+// 玩法假数据
+const gameplayData = [
+    {
+        id: 1,
+        name: "签到打卡玩法",
+        description: "通过每日签到奖励提升用户留存和日活，支持连续签到加成，有效提高用户粘性",
+        status: "hot",
+        indicators: [
+            { name: "留存率", value: "+15%" },
+            { name: "日活", value: "+10%" }
+        ],
+        scenes: ["新手引导", "日常活跃"],
+        templates: [
+            { id: 101, name: "经典版", icon: "📅" },
+            { id: 102, name: "极简版", icon: "✓" },
+            { id: 103, name: "游戏化版", icon: "🎮" },
+            { id: 104, name: "日历版", icon: "📆" }
+        ],
+        filterType: "retention",
+        isAdded: false
+    },
+    {
+        id: 2,
+        name: "限时折扣活动",
+        description: "倒计时折扣活动，制造紧迫感促进用户付费转化，适用于节日促销和新品上线",
+        status: "new",
+        indicators: [
+            { name: "付费率", value: "+25%" },
+            { name: "ARPU", value: "+18%" }
+        ],
+        scenes: ["付费转化", "活动运营"],
+        templates: [
+            { id: 201, name: "倒计时版", icon: "⏰" },
+            { id: 202, name: "进度条版", icon: "📊" },
+            { id: 203, name: "弹窗版", icon: "💬" }
+        ],
+        filterType: "payment",
+        isAdded: false
+    },
+    {
+        id: 3,
+        name: "邀请好友奖励",
+        description: "老用户邀请新用户获得奖励，实现病毒式传播增长，降低获客成本",
+        status: "hot",
+        indicators: [
+            { name: "新增用户", value: "+30%" },
+            { name: "获客成本", value: "-20%" }
+        ],
+        scenes: ["用户增长", "社交裂变"],
+        templates: [
+            { id: 301, name: "链接分享版", icon: "🔗" },
+            { id: 302, name: "海报分享版", icon: "🖼️" },
+            { id: 303, name: "二维码版", icon: "📱" }
+        ],
+        filterType: "active",
+        isAdded: false
+    },
+    {
+        id: 4,
+        name: "任务成就系统",
+        description: "设置每日/每周任务，用户完成后获得奖励，提升用户活跃度和使用时长",
+        status: "",
+        indicators: [
+            { name: "使用时长", value: "+22%" },
+            { name: "周留存", value: "+12%" }
+        ],
+        scenes: ["新手引导", "日常活跃"],
+        templates: [
+            { id: 401, name: "列表版", icon: "📋" },
+            { id: 402, name: "卡片版", icon: "🃏" },
+            { id: 403, name: "进度版", icon: "📈" },
+            { id: 404, name: "徽章版", icon: "🏅" },
+            { id: 405, name: "3D版", icon: "🎲" }
+        ],
+        filterType: "active",
+        isAdded: false
+    },
+    {
+        id: 5,
+        name: "VIP会员体系",
+        description: "多层级会员权益体系，差异化服务促进高价值用户付费，提升LTV",
+        status: "new",
+        indicators: [
+            { name: "付费率", value: "+20%" },
+            { name: "LTV", value: "+35%" }
+        ],
+        scenes: ["付费转化", "用户分层"],
+        templates: [
+            { id: 501, name: "等级版", icon: "👑" },
+            { id: 502, name: "卡片版", icon: "💳" },
+            { id: 503, name: "对比版", icon: "⚖️" }
+        ],
+        filterType: "payment",
+        isAdded: false
+    },
+    {
+        id: 6,
+        name: "抽奖转盘玩法",
+        description: "大转盘抽奖活动，游戏化体验提升用户参与度，适合作为日常活跃手段",
+        status: "hot",
+        indicators: [
+            { name: "日活", value: "+18%" },
+            { name: "停留时长", value: "+15%" }
+        ],
+        scenes: ["日常活跃", "活动运营"],
+        templates: [
+            { id: 601, name: "经典转盘", icon: "🎯" },
+            { id: 602, name: "九宫格", icon: "🔲" },
+            { id: 603, name: "翻牌子", icon: "🎴" },
+            { id: 604, name: "摇一摇", icon: "📳" }
+        ],
+        filterType: "active",
+        isAdded: false
+    }
+];
+
+// 当前选中的玩法和模板
+let currentGameplaySelections = {};
+
+// 初始化玩法弹窗
+function initGameplayModal() {
+    const newPageBtn = document.getElementById('newPageBtn');
+    const gameplayModal = document.getElementById('gameplayModal');
+    const gameplayModalClose = document.getElementById('gameplayModalClose');
+    const gameplayModalOverlay = document.getElementById('gameplayModalOverlay');
+    const gameplaySearchInput = document.getElementById('gameplaySearchInput');
+    const filterTags = document.querySelectorAll('.filter-tag');
+
+    // 打开弹窗
+    if (newPageBtn) {
+        newPageBtn.addEventListener('click', function() {
+            openGameplayModal();
+        });
+    }
+
+    // 关闭弹窗
+    if (gameplayModalClose) {
+        gameplayModalClose.addEventListener('click', closeGameplayModal);
+    }
+
+    if (gameplayModalOverlay) {
+        gameplayModalOverlay.addEventListener('click', closeGameplayModal);
+    }
+
+    // 搜索功能
+    if (gameplaySearchInput) {
+        gameplaySearchInput.addEventListener('input', function() {
+            const keyword = this.value.toLowerCase();
+            renderGameplayList(keyword, getCurrentFilter());
+        });
+    }
+
+    // 筛选标签
+    filterTags.forEach(tag => {
+        tag.addEventListener('click', function() {
+            filterTags.forEach(t => t.classList.remove('active'));
+            this.classList.add('active');
+            const filter = this.dataset.filter;
+            renderGameplayList(gameplaySearchInput ? gameplaySearchInput.value.toLowerCase() : '', filter);
+        });
+    });
+}
+
+// 获取当前筛选条件
+function getCurrentFilter() {
+    const activeTag = document.querySelector('.filter-tag.active');
+    return activeTag ? activeTag.dataset.filter : 'all';
+}
+
+// 打开玩法弹窗
+function openGameplayModal() {
+    const gameplayModal = document.getElementById('gameplayModal');
+    if (gameplayModal) {
+        gameplayModal.style.display = 'flex';
+        gameplayModal.classList.add('show');
+        renderGameplayList('', 'all');
+    }
+}
+
+// 关闭玩法弹窗
+function closeGameplayModal() {
+    const gameplayModal = document.getElementById('gameplayModal');
+    if (gameplayModal) {
+        gameplayModal.classList.remove('show');
+        setTimeout(() => {
+            gameplayModal.style.display = 'none';
+        }, 200);
+    }
+}
+
+// 渲染玩法列表
+function renderGameplayList(keyword, filter) {
+    const gameplayList = document.getElementById('gameplayList');
+    if (!gameplayList) return;
+
+    // 过滤数据
+    let filteredData = gameplayData.filter(item => {
+        const matchKeyword = !keyword || 
+            item.name.toLowerCase().includes(keyword) || 
+            item.description.toLowerCase().includes(keyword);
+        const matchFilter = filter === 'all' || item.filterType === filter;
+        return matchKeyword && matchFilter;
+    });
+
+    // 生成HTML
+    gameplayList.innerHTML = filteredData.map(gameplay => {
+        const statusTag = gameplay.status === 'hot' ? 
+            '<span class="gameplay-status-tag hot">🔥热门</span>' : 
+            gameplay.status === 'new' ? 
+            '<span class="gameplay-status-tag new">🆕新上线</span>' : '';
+
+        const indicatorsHtml = gameplay.indicators.map(ind => 
+            `<span class="gameplay-indicator">${ind.name} ${ind.value}</span>`
+        ).join('');
+
+        const scenesHtml = gameplay.scenes.map(scene => 
+            `<span class="gameplay-scene">${scene}</span>`
+        ).join('');
+
+        const selectedTemplateId = currentGameplaySelections[gameplay.id];
+        const templatesHtml = gameplay.templates.map((template, index) => {
+            const isSelected = selectedTemplateId ? 
+                selectedTemplateId === template.id : 
+                index === 0;
+            return `
+                <div class="template-item ${isSelected ? 'selected' : ''}" 
+                     data-gameplay-id="${gameplay.id}" 
+                     data-template-id="${template.id}"
+                     onclick="selectTemplate(${gameplay.id}, ${template.id})">
+                    <div class="template-thumb">
+                        <div class="template-placeholder">${template.icon}</div>
+                    </div>
+                    <div class="template-name">${template.name}</div>
+                </div>
+            `;
+        }).join('');
+
+        const actionHtml = gameplay.isAdded ? 
+            `<div class="gameplay-added-label">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="20 6 9 17 4 12"/>
+                </svg>
+                已添加
+            </div>` :
+            `<button class="gameplay-add-btn" onclick="addGameplay(${gameplay.id})">添加</button>`;
+
+        return `
+            <div class="gameplay-card ${gameplay.isAdded ? 'added' : ''}" data-gameplay-id="${gameplay.id}">
+                <div class="gameplay-card-header">
+                    ${statusTag}
+                    <span class="gameplay-name">${gameplay.name}</span>
+                </div>
+                <div class="gameplay-desc">${gameplay.description}</div>
+                <div class="gameplay-indicators">${indicatorsHtml}</div>
+                <div class="gameplay-scenes">${scenesHtml}</div>
+                <div class="gameplay-templates">
+                    <div class="gameplay-templates-label">选择模板</div>
+                    <div class="templates-scroll">${templatesHtml}</div>
+                </div>
+                <div class="gameplay-actions">${actionHtml}</div>
+            </div>
+        `;
+    }).join('');
+
+    // 如果没有数据
+    if (filteredData.length === 0) {
+        gameplayList.innerHTML = `
+            <div style="text-align: center; padding: 60px 20px; color: #6B6D71;">
+                <div style="font-size: 48px; margin-bottom: 16px;">🔍</div>
+                <div style="font-size: 14px; margin-bottom: 8px;">未找到相关玩法</div>
+                <div style="font-size: 12px;">换个关键词试试</div>
+            </div>
+        `;
+    }
+}
+
+// 选择模板
+function selectTemplate(gameplayId, templateId) {
+    currentGameplaySelections[gameplayId] = templateId;
+    
+    // 更新UI
+    const card = document.querySelector(`.gameplay-card[data-gameplay-id="${gameplayId}"]`);
+    if (card) {
+        const templateItems = card.querySelectorAll('.template-item');
+        templateItems.forEach(item => {
+            item.classList.remove('selected');
+            if (parseInt(item.dataset.templateId) === templateId) {
+                item.classList.add('selected');
+            }
+        });
+    }
+}
+
+// 添加玩法
+function addGameplay(gameplayId) {
+    const gameplay = gameplayData.find(g => g.id === gameplayId);
+    if (!gameplay) return;
+
+    const selectedTemplateId = currentGameplaySelections[gameplayId] || gameplay.templates[0].id;
+    const selectedTemplate = gameplay.templates.find(t => t.id === selectedTemplateId);
+
+    // 标记为已添加
+    gameplay.isAdded = true;
+
+    // 显示成功提示
+    showToast(`${gameplay.name} 添加成功`);
+
+    // 重新渲染列表
+    renderGameplayList(
+        document.getElementById('gameplaySearchInput')?.value.toLowerCase() || '',
+        getCurrentFilter()
+    );
+}
