@@ -343,133 +343,37 @@
                 <!-- 策划选项卡 -->
                 <div class="tab-content active" id="planning">
                     <div class="planning-container">
-                        <!-- 策划风格预设区域 -->
-                        <div class="planning-section style-preset-section" id="planningStyleSection" data-expanded="true">
-                            <div class="style-preset-header" data-section-toggle="planningStyleSection">
-                                <button class="section-toggle-btn">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                        <polyline points="6 9 12 15 18 9"/>
-                                    </svg>
-                                </button>
-                                <h4 class="style-preset-title">📝 策划风格设定</h4>
-                                <span class="style-preset-desc">选择策划员工，定义项目文案风格</span>
-                                <!-- 收起时显示的员工信息 -->
-                                <div class="collapsed-persona-info" style="display: none;">
-                                    <div class="collapsed-persona-avatar" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
-                                        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
-                                            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
-                                        </svg>
-                                    </div>
-                                    <span class="collapsed-persona-name">宫本茂型</span>
-                                </div>
-                            </div>
-                            <div class="style-preset-layout">
-                                <!-- 左栏：人格卡片 -->
-                                <div class="style-preset-left">
-                                    <label class="form-label">主策</label>
-                                    <div class="persona-card design-persona-card" id="designPersonaCard">
-                                        <div class="persona-avatar">
-                                            <div class="avatar-placeholder" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
-                                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5">
-                                                    <path d="M12 2L2 7l10 5 10-5-10-5z"/>
-                                                    <path d="M2 17l10 5 10-5"/>
-                                                    <path d="M2 12l10 5 10-5"/>
-                                                </svg>
-                                            </div>
+                        <!-- 员工卡片 + 记忆库 横向布局 -->
+                        <div class="planning-top-layout">
+                            <!-- 员工卡片 (25%) -->
+                            <div class="employee-card-section">
+                                <div class="employee-card">
+                                    <div class="employee-card-title">👤 主策</div>
+                                    <div class="employee-card-content">
+                                        <div class="employee-avatar">
+                                            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=planner&backgroundColor=b6e3f4" alt="员工头像">
                                         </div>
-                                        <div class="persona-info">
-                                            <h5 class="persona-name">宫本茂型</h5>
+                                        <div class="employee-info">
+                                            <div class="employee-name">宫本茂</div>
+                                            <div class="employee-role">资深游戏设计师</div>
                                         </div>
-                                        <button class="persona-replace-btn" data-persona-type="planning">选择</button>
                                     </div>
+                                    <button class="employee-card-btn employee-replace-btn">更换</button>
                                 </div>
-                                <!-- 中栏：配置内容 -->
-                                <div class="style-preset-middle">
-                                    <label class="form-label">文案风格</label>
-                                    <div class="style-tags">
-                                        <span class="tag active">简洁明了</span>
-                                        <span class="tag">文艺抒情</span>
-                                        <span class="tag">专业严谨</span>
-                                        <span class="tag">幽默风趣</span>
-                                        <span class="tag">热血激昂</span>
+                            </div>
+                            
+                            <!-- 记忆库区域 (75%) -->
+                            <div class="memory-store-section">
+                                <div class="memory-card">
+                                    <div class="memory-card-title">🧠 记忆库</div>
+                                    <div class="memory-card-content">
+                                        <div class="memory-count">
+                                            <span class="memory-count-number" id="memoryCount">4</span>
+                                            <span class="memory-count-label">条记忆</span>
+                                        </div>
                                     </div>
+                                    <button class="memory-card-btn" id="manageMemoryBtn">管理</button>
                                 </div>
-                                <!-- 右栏：描述输入 -->
-                                <div class="style-preset-right">
-                                    <label class="form-label">风格描述</label>
-                                    <textarea class="form-textarea" placeholder="描述你想要的策划文案风格...
-例如：注重玩法创新，强调用户情感体验，语言简洁有力"></textarea>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- 游戏简介区域 -->
-                        <div class="planning-section core-design-section">
-                            <div class="section-header">
-                                <h4 class="section-title">🎮 游戏简介</h4>
-                                <div class="section-actions">
-                                    <button class="btn btn-secondary btn-sm" id="aiPolishBtn">
-                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
-                                            <path d="M2 17l10 5 10-5"/>
-                                            <path d="M2 12l10 5 10-5"/>
-                                        </svg>
-                                        AI润色
-                                    </button>
-                                    <button class="btn btn-primary btn-sm" id="aiConvertBtn">
-                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                            <rect x="3" y="3" width="18" height="18" rx="2"/>
-                                            <path d="M3 9h18"/>
-                                            <path d="M9 21V9"/>
-                                        </svg>
-                                        AI转方案
-                                    </button>
-                                    <button class="btn btn-success btn-sm">
-                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
-                                            <polyline points="17 21 17 13 7 13 7 21"/>
-                                            <polyline points="7 3 7 8 15 8"/>
-                                        </svg>
-                                        保存
-                                    </button>
-                                </div>
-                            </div>
-                            <div class="design-textarea-wrapper">
-                                <textarea class="design-textarea" placeholder="请输入游戏世界观、核心体验文案...
-
-例如：
-• 世界观背景：赛博朋克风格的未来都市
-• 核心玩法：回合制策略卡牌对战
-• 目标用户：18-35岁核心玩家
-• 独特卖点：AI动态生成的关卡"></textarea>
-                            </div>
-                        </div>
-
-                        <!-- 内容库区域 -->
-                        <div class="planning-section">
-                            <div class="section-header">
-                                <h4 class="section-title">📚 内容库</h4>
-                                <div class="section-actions">
-                                    <button class="btn btn-secondary btn-sm" id="uploadDocBtn">
-                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                                            <polyline points="17 8 12 3 7 8"/>
-                                            <line x1="12" y1="3" x2="12" y2="15"/>
-                                        </svg>
-                                        上传
-                                    </button>
-                                    <button class="btn btn-primary btn-sm" id="aiGenDocBtn">
-                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
-                                            <path d="M2 17l10 5 10-5"/>
-                                            <path d="M2 12l10 5 10-5"/>
-                                        </svg>
-                                        AI生成
-                                    </button>
-                                </div>
-                            </div>
-                            <div class="doc-list" id="docList">
-                                <!-- 文档列表将在这里动态生成 -->
                             </div>
                         </div>
 
@@ -521,73 +425,41 @@
                 <!-- 美术选项卡 -->
                 <div class="tab-content" id="art">
                     <div class="resources-container">
-
-                        <!-- 美术风格预设区域 -->
-                        <div class="planning-section style-preset-section" id="artStyleSection" data-expanded="true">
-                            <div class="style-preset-header" data-section-toggle="artStyleSection">
-                                <button class="section-toggle-btn">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                        <polyline points="6 9 12 15 18 9"/>
-                                    </svg>
-                                </button>
-                                <h4 class="style-preset-title">🎨 美术风格设定</h4>
-                                <span class="style-preset-desc">选择美术员工，定义项目视觉风格</span>
-                                <!-- 收起时显示的员工信息 -->
-                                <div class="collapsed-persona-info" style="display: none;">
-                                    <div class="collapsed-persona-avatar" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
-                                        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
-                                            <rect x="3" y="3" width="18" height="18" rx="2"/>
-                                        </svg>
-                                    </div>
-                                    <span class="collapsed-persona-name">新海诚型</span>
-                                </div>
-                            </div>
-                            <div class="style-preset-layout">
-                                <!-- 左栏：人格卡片 -->
-                                <div class="style-preset-left">
-                                    <label class="form-label">主美</label>
-                                    <div class="persona-card design-persona-card" id="artPersonaCard">
-                                        <div class="persona-avatar">
+                        <!-- 员工卡片+美术参考库区域 -->
+                        <div class="employee-memory-row">
+                            <!-- 员工卡片 (25%) -->
+                            <div class="employee-card-section">
+                                <div class="employee-card">
+                                    <div class="employee-card-title">👤 主美</div>
+                                    <div class="employee-card-content">
+                                        <div class="employee-avatar">
                                             <div class="avatar-placeholder" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
-                                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5">
+                                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5">
                                                     <rect x="3" y="3" width="18" height="18" rx="2"/>
                                                     <circle cx="8.5" cy="8.5" r="1.5"/>
                                                     <path d="M21 15l-5-5L5 21"/>
                                                 </svg>
                                             </div>
                                         </div>
-                                        <div class="persona-info">
-                                            <h5 class="persona-name">新海诚型</h5>
-                                        </div>
-                                        <button class="persona-replace-btn" data-persona-type="art">选择</button>
-                                    </div>
-                                </div>
-                                <!-- 中栏：参考图 -->
-                                <div class="style-preset-middle">
-                                    <label class="form-label">风格参考图（最多5张）</label>
-                                    <div class="reference-images-stack" id="artReferenceImages">
-                                        <div class="reference-image-card has-image" style="background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);">
-                                            <button class="remove-btn">×</button>
-                                        </div>
-                                        <div class="reference-image-card has-image" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);">
-                                            <button class="remove-btn">×</button>
-                                        </div>
-                                        <div class="reference-image-card has-image" style="background: linear-gradient(135deg, #d299c2 0%, #fef9d7 100%);">
-                                            <button class="remove-btn">×</button>
-                                        </div>
-                                        <div class="reference-image-card has-image" style="background: linear-gradient(135deg, #89f7fe 0%, #66a6ff 100%);">
-                                            <button class="remove-btn">×</button>
-                                        </div>
-                                        <div class="reference-image-card has-image" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
-                                            <button class="remove-btn">×</button>
+                                        <div class="employee-info">
+                                            <div class="employee-name">新海诚型</div>
+                                            <div class="employee-role">资深美术设计师</div>
                                         </div>
                                     </div>
+                                    <button class="employee-card-btn" id="artPersonaReplaceBtn">更换</button>
                                 </div>
-                                <!-- 右栏：描述输入 -->
-                                <div class="style-preset-right">
-                                    <label class="form-label">风格描述</label>
-                                    <textarea class="form-textarea" placeholder="描述你想要的美术风格...
-例如：消除类游戏，糖果主题，色彩鲜艳饱和度高"></textarea>
+                            </div>
+                            <!-- 美术参考库 (75%) -->
+                            <div class="memory-store-section">
+                                <div class="memory-card">
+                                    <div class="memory-card-title">🎨 美术参考库</div>
+                                    <div class="memory-card-content">
+                                        <div class="memory-count">
+                                            <span class="memory-count-number" id="artRefCount">5</span>
+                                            <span class="memory-count-label">张参考图</span>
+                                        </div>
+                                    </div>
+                                    <button class="memory-card-btn" id="manageArtRefBtn">管理</button>
                                 </div>
                             </div>
                         </div>
@@ -638,91 +510,41 @@
                 <!-- 音乐选项卡 -->
                 <div class="tab-content" id="music">
                     <div class="resources-container">
-                        <!-- 音频风格预设区域 -->
-                        <div class="planning-section style-preset-section" id="musicStyleSection" data-expanded="true">
-                            <div class="style-preset-header" data-section-toggle="musicStyleSection">
-                                <button class="section-toggle-btn">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                        <polyline points="6 9 12 15 18 9"/>
-                                    </svg>
-                                </button>
-                                <h4 class="style-preset-title">🎵 音频风格设定</h4>
-                                <span class="style-preset-desc">选择音乐员工，定义项目听觉风格</span>
-                                <!-- 收起时显示的员工信息 -->
-                                <div class="collapsed-persona-info" style="display: none;">
-                                    <div class="collapsed-persona-avatar" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);">
-                                        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
-                                            <path d="M9 18V5l12-2v13"/>
-                                        </svg>
-                                    </div>
-                                    <span class="collapsed-persona-name">汉斯·季默型</span>
-                                </div>
-                            </div>
-                            <div class="style-preset-layout">
-                                <!-- 左栏：人格卡片 -->
-                                <div class="style-preset-left">
-                                    <label class="form-label">主音</label>
-                                    <div class="persona-card design-persona-card" id="musicPersonaCard">
-                                        <div class="persona-avatar">
+                        <!-- 员工卡片+音效参考库区域 -->
+                        <div class="employee-memory-row">
+                            <!-- 员工卡片 (25%) -->
+                            <div class="employee-card-section">
+                                <div class="employee-card">
+                                    <div class="employee-card-title">👤 主音</div>
+                                    <div class="employee-card-content">
+                                        <div class="employee-avatar">
                                             <div class="avatar-placeholder" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);">
-                                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5">
+                                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5">
                                                     <path d="M9 18V5l12-2v13"/>
                                                     <circle cx="6" cy="18" r="3"/>
                                                     <circle cx="18" cy="16" r="3"/>
-                                                    <path d="M9 9l12-2"/>
                                                 </svg>
                                             </div>
                                         </div>
-                                        <div class="persona-info">
-                                            <h5 class="persona-name">汉斯·季默型</h5>
-                                        </div>
-                                        <button class="persona-replace-btn" data-persona-type="audio">选择</button>
-                                    </div>
-                                </div>
-                                <!-- 中栏：参考音频 -->
-                                <div class="style-preset-middle">
-                                    <label class="form-label">参考音频</label>
-                                    <div class="reference-audio-list">
-                                        <div class="reference-audio-card" id="refBgmCard">
-                                            <div class="audio-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
-                                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
-                                                    <path d="M9 18V5l12-2v13"/>
-                                                </svg>
-                                            </div>
-                                            <div class="audio-info">
-                                                <span class="audio-type">BGM</span>
-                                                <span class="audio-status">上传</span>
-                                            </div>
-                                        </div>
-                                        <div class="reference-audio-card" id="refSfxCard">
-                                            <div class="audio-icon" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
-                                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
-                                                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
-                                                </svg>
-                                            </div>
-                                            <div class="audio-info">
-                                                <span class="audio-type">SFX</span>
-                                                <span class="audio-status">上传</span>
-                                            </div>
-                                        </div>
-                                        <div class="reference-audio-card" id="refVoCard">
-                                            <div class="audio-icon" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
-                                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
-                                                    <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
-                                                </svg>
-                                            </div>
-                                            <div class="audio-info">
-                                                <span class="audio-type">VO</span>
-                                                <span class="audio-status">上传</span>
-                                            </div>
+                                        <div class="employee-info">
+                                            <div class="employee-name">汉斯·季默型</div>
+                                            <div class="employee-role">资深音频设计师</div>
                                         </div>
                                     </div>
+                                    <button class="employee-card-btn" id="musicPersonaReplaceBtn">更换</button>
                                 </div>
-                                <!-- 右栏：描述输入 -->
-                                <div class="style-preset-right">
-                                    <label class="form-label">风格描述</label>
-                                    <textarea class="form-textarea" placeholder="描述你想要的音乐风格...
-例如：史诗级管弦乐，适合战斗场景，节奏紧凑"></textarea>
+                            </div>
+                            <!-- 音效参考库 (75%) -->
+                            <div class="memory-store-section">
+                                <div class="memory-card">
+                                    <div class="memory-card-title">🎵 音效参考库</div>
+                                    <div class="memory-card-content">
+                                        <div class="memory-count">
+                                            <span class="memory-count-number" id="audioRefCount">3</span>
+                                            <span class="memory-count-label">段音频</span>
+                                        </div>
+                                    </div>
+                                    <button class="memory-card-btn" id="manageAudioRefBtn">管理</button>
                                 </div>
                             </div>
                         </div>
@@ -897,78 +719,45 @@
                 <!-- 开发选项卡 -->
                 <div class="tab-content" id="development">
                     <div class="dev-container">
-                        <!-- 开发风格预设区域 -->
-                        <div class="planning-section style-preset-section" id="devStyleSection" data-expanded="true">
-                            <div class="style-preset-header" data-section-toggle="devStyleSection">
-                                <button class="section-toggle-btn">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                        <polyline points="6 9 12 15 18 9"/>
-                                    </svg>
-                                </button>
-                                <h4 class="style-preset-title">💻 开发风格设定</h4>
-                                <span class="style-preset-desc">选择开发员工，定义项目代码风格</span>
-                                <!-- 收起时显示的员工信息 -->
-                                <div class="collapsed-persona-info" style="display: none;">
-                                    <div class="collapsed-persona-avatar" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
-                                        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
-                                            <rect x="4" y="4" width="16" height="16" rx="2"/>
-                                        </svg>
-                                    </div>
-                                    <span class="collapsed-persona-name">林纳斯型</span>
-                                </div>
-                            </div>
-                            <div class="style-preset-layout">
-                                <!-- 左栏：人格卡片 -->
-                                <div class="style-preset-left">
-                                    <label class="form-label">主程</label>
-                                    <div class="persona-card design-persona-card" id="devPersonaCard">
-                                        <div class="persona-avatar">
+                        <!-- 员工卡片+版本管理库区域 -->
+                        <div class="employee-memory-row">
+                            <!-- 员工卡片 (25%) -->
+                            <div class="employee-card-section">
+                                <div class="employee-card">
+                                    <div class="employee-card-title">👤 主程</div>
+                                    <div class="employee-card-content">
+                                        <div class="employee-avatar">
                                             <div class="avatar-placeholder" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
-                                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5">
+                                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5">
                                                     <rect x="4" y="4" width="16" height="16" rx="2"/>
                                                     <path d="M8 12L11 15L16 9"/>
-                                                    <path d="M4 8H20"/>
                                                 </svg>
                                             </div>
                                         </div>
-                                        <div class="persona-info">
-                                            <h5 class="persona-name">林纳斯型</h5>
-                                        </div>
-                                        <button class="persona-replace-btn" data-persona-type="dev">选择</button>
-                                    </div>
-                                </div>
-                                <!-- 中栏：源代码包 -->
-                                <div class="style-preset-middle">
-                                    <label class="form-label">源代码包</label>
-                                    <div class="source-code-upload" id="sourceCodeUpload">
-                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                                            <polyline points="17 8 12 3 7 8"/>
-                                            <line x1="12" y1="3" x2="12" y2="15"/>
-                                        </svg>
-                                        <span class="upload-text">点击上传</span>
-                                    </div>
-                                    <div class="uploaded-files" id="uploadedFiles">
-                                        <div class="file-item">
-                                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-                                            </svg>
-                                            <span class="file-name">project-source.zip</span>
-                                            <button class="file-remove">×</button>
+                                        <div class="employee-info">
+                                            <div class="employee-name">林纳斯型</div>
+                                            <div class="employee-role">资深开发工程师</div>
                                         </div>
                                     </div>
+                                    <button class="employee-card-btn" id="devPersonaReplaceBtn">更换</button>
                                 </div>
-                                <!-- 右栏：自检指令 -->
-                                <div class="style-preset-right">
-                                    <label class="form-label">自检指令</label>
-                                    <textarea class="form-textarea" placeholder="输入代码自检指令...
-例如：检查代码规范、性能优化建议、安全检查等"></textarea>
+                            </div>
+                            <!-- 版本管理库 (75%) -->
+                            <div class="memory-store-section">
+                                <div class="memory-card">
+                                    <div class="memory-card-title">💻 版本管理库</div>
+                                    <div class="memory-card-content">
+                                        <div class="memory-count">
+                                            <span class="memory-count-number" id="versionCount">12</span>
+                                            <span class="memory-count-label">个版本</span>
+                                        </div>
+                                    </div>
+                                    <button class="memory-card-btn" id="manageVersionBtn">管理</button>
                                 </div>
                             </div>
                         </div>
-                    </div>
 
-                    <div class="page-editor">
+                        <div class="page-editor">
                         <!-- 顶部工具栏 -->
                         <div class="editor-toolbar">
                             <button class="toolbar-btn-new" id="newPageBtn" title="添加玩法">
@@ -1562,6 +1351,150 @@
                 <!-- 玩法卡片列表 -->
                 <div class="gameplay-list" id="gameplayList">
                     <!-- 玩法卡片将通过JS动态生成 -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 记忆库管理弹窗 -->
+    <div class="memory-modal" id="memoryModal" style="display: none;">
+        <div class="modal-overlay" id="memoryModalOverlay"></div>
+        <div class="memory-modal-content">
+            <div class="memory-modal-header">
+                <div class="memory-modal-title">
+                    <h3>🧠 记忆库管理</h3>
+                    <p class="memory-modal-subtitle">管理AI自动识别的重要信息</p>
+                </div>
+                <button class="memory-modal-close" id="memoryModalClose">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"/>
+                        <line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="memory-modal-body">
+                <!-- 添加记忆 -->
+                <div class="memory-add-form">
+                    <input type="text" class="memory-input" id="memoryKeywordInput" placeholder="关键词">
+                    <input type="text" class="memory-input" id="memoryValueInput" placeholder="值">
+                    <button class="memory-add-btn" id="memoryAddBtn">添加</button>
+                </div>
+                <!-- 记忆列表 -->
+                <div class="memory-manage-list" id="memoryManageList">
+                    <!-- 记忆词条将通过JS动态生成 -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 美术参考库管理弹窗 -->
+    <div class="memory-modal" id="artRefModal" style="display: none;">
+        <div class="modal-overlay" id="artRefModalOverlay"></div>
+        <div class="memory-modal-content">
+            <div class="memory-modal-header">
+                <div class="memory-modal-title">
+                    <h3>🎨 美术参考库管理</h3>
+                    <p class="memory-modal-subtitle">上传参考图并编辑主风格提示词</p>
+                </div>
+                <button class="memory-modal-close" id="artRefModalClose">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"/>
+                        <line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="memory-modal-body">
+                <!-- 主风格提示词 -->
+                <div class="style-prompt-section">
+                    <label class="form-label">主风格提示词</label>
+                    <textarea class="form-textarea" id="artStylePrompt" placeholder="描述整体美术风格...
+例如：日系二次元风格，色彩鲜艳，线条流畅"></textarea>
+                </div>
+                <!-- 上传图片 -->
+                <div class="upload-section">
+                    <label class="form-label">上传参考图</label>
+                    <div class="upload-row">
+                        <select class="memory-input" id="artImageType" style="width: 120px; flex: none;">
+                            <option value="角色">角色</option>
+                            <option value="背景">背景</option>
+                            <option value="UI">UI</option>
+                            <option value="特效">特效</option>
+                            <option value="图标">图标</option>
+                        </select>
+                        <button class="memory-add-btn" id="artUploadBtn">上传图片</button>
+                    </div>
+                </div>
+                <!-- 参考图列表 -->
+                <div class="art-ref-list" id="artRefList">
+                    <!-- 参考图将通过JS动态生成 -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 音效参考库管理弹窗 -->
+    <div class="memory-modal" id="audioRefModal" style="display: none;">
+        <div class="modal-overlay" id="audioRefModalOverlay"></div>
+        <div class="memory-modal-content">
+            <div class="memory-modal-header">
+                <div class="memory-modal-title">
+                    <h3>🎵 音效参考库管理</h3>
+                    <p class="memory-modal-subtitle">上传音频并编辑主风格提示词</p>
+                </div>
+                <button class="memory-modal-close" id="audioRefModalClose">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"/>
+                        <line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="memory-modal-body">
+                <!-- 主风格提示词 -->
+                <div class="style-prompt-section">
+                    <label class="form-label">主风格提示词</label>
+                    <textarea class="form-textarea" id="audioStylePrompt" placeholder="描述整体音频风格...
+例如：史诗级管弦乐，适合战斗场景"></textarea>
+                </div>
+                <!-- 上传音频 -->
+                <div class="upload-section">
+                    <label class="form-label">上传音频</label>
+                    <div class="upload-row">
+                        <select class="memory-input" id="audioType" style="width: 120px; flex: none;">
+                            <option value="BGM">BGM</option>
+                            <option value="SFX">SFX</option>
+                            <option value="VO">VO</option>
+                        </select>
+                        <button class="memory-add-btn" id="audioUploadBtn">上传音频</button>
+                    </div>
+                </div>
+                <!-- 音频列表 -->
+                <div class="audio-ref-list" id="audioRefList">
+                    <!-- 音频将通过JS动态生成 -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 版本管理库弹窗 -->
+    <div class="memory-modal" id="versionModal" style="display: none;">
+        <div class="modal-overlay" id="versionModalOverlay"></div>
+        <div class="memory-modal-content">
+            <div class="memory-modal-header">
+                <div class="memory-modal-title">
+                    <h3>💻 版本管理库</h3>
+                    <p class="memory-modal-subtitle">查看版本迭代记录，支持回滚操作</p>
+                </div>
+                <button class="memory-modal-close" id="versionModalClose">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"/>
+                        <line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="memory-modal-body">
+                <!-- 版本列表 -->
+                <div class="version-list" id="versionList">
+                    <!-- 版本将通过JS动态生成 -->
                 </div>
             </div>
         </div>

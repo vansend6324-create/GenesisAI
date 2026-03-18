@@ -2475,33 +2475,177 @@ body {
     margin-bottom: 0;
 }
 
-/* 文档列表 */
-.doc-list {
+/* 策划页面顶部布局 - 员工卡片 + 记忆库 */
+.planning-top-layout {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+/* 员工卡片+库区域横向布局 */
+.employee-memory-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+/* 员工卡片区域 (25%) */
+.employee-card-section {
+    width: 25%;
+    flex-shrink: 0;
+}
+
+/* 员工卡片 - 配置表卡片风格 */
+.employee-card {
+    background: #1A1B1D;
+    border: 1px solid #2D2F33;
+    border-radius: 8px;
+    padding: 12px;
+    height: 140px;
+    box-sizing: border-box;
     display: flex;
     flex-direction: column;
-    gap: 6px;
 }
 
-.doc-item {
+.employee-card-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #C9C9C9;
+    margin-bottom: 10px;
+}
+
+.employee-card-content {
     display: flex;
     align-items: center;
-    gap: 8px;
-    padding: 8px 10px;
-    background: #1A1B1D;
-    border-radius: 6px;
-    font-size: 12px;
-    color: #C9C9C9;
+    gap: 10px;
+    flex: 1;
+}
+
+.employee-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 8px;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.employee-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.employee-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.employee-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: #FFFFFF;
+    line-height: 1.3;
+    margin-bottom: 4px;
+}
+
+.employee-role {
+    font-size: 11px;
+    color: #8B8D91;
+    line-height: 1.4;
+}
+
+.employee-card-btn {
+    width: 100%;
+    padding: 6px 10px;
+    background: rgba(137, 116, 198, 0.15);
+    border: 1px solid rgba(137, 116, 198, 0.3);
+    border-radius: 5px;
+    color: #8974C6;
+    font-size: 11px;
+    font-weight: 500;
     cursor: pointer;
     transition: all 0.2s ease;
+    margin-top: 8px;
 }
 
-.doc-item:hover {
-    background: #2D2F33;
+.employee-card-btn:hover {
+    background: rgba(137, 116, 198, 0.25);
+    border-color: #8974C6;
 }
 
-.doc-item svg {
+/* 记忆库区域 (75%) */
+.memory-store-section {
+    width: 75%;
+    flex: 1;
+}
+
+/* 记忆库卡片 - 配置表卡片风格 */
+.memory-card {
+    background: #1A1B1D;
+    border: 1px solid #2D2F33;
+    border-radius: 8px;
+    padding: 12px;
+    height: 140px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+}
+
+.memory-card-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #C9C9C9;
+    margin-bottom: 10px;
+}
+
+.memory-card-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+.memory-count {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    margin-bottom: 6px;
+}
+
+.memory-count-number {
+    font-size: 28px;
+    font-weight: 700;
     color: #8974C6;
-    flex-shrink: 0;
+}
+
+.memory-count-label {
+    font-size: 13px;
+    color: #8B8D91;
+}
+
+.memory-desc {
+    font-size: 11px;
+    color: #6B6D71;
+    line-height: 1.4;
+}
+
+.memory-card-btn {
+    width: 100%;
+    padding: 6px 10px;
+    background: rgba(137, 116, 198, 0.15);
+    border: 1px solid rgba(137, 116, 198, 0.3);
+    border-radius: 5px;
+    color: #8974C6;
+    font-size: 11px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-top: auto;
+}
+
+.memory-card-btn:hover {
+    background: rgba(137, 116, 198, 0.25);
+    border-color: #8974C6;
 }
 
 /* 配置表网格 */
@@ -5974,4 +6118,464 @@ body {
 .btn-text:hover {
     background: rgba(137, 116, 198, 0.1);
     color: #A396D4;
+}
+
+/* ==================== 记忆库管理弹窗 ==================== */
+.memory-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.memory-modal .modal-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(4px);
+}
+
+.memory-modal-content {
+    position: relative;
+    width: 90%;
+    max-width: 500px;
+    max-height: 70vh;
+    background: #1A1B1D;
+    border: 1px solid #2D2F33;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.memory-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    border-bottom: 1px solid #2D2F33;
+}
+
+.memory-modal-title h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: #C9C9C9;
+    margin: 0 0 4px 0;
+}
+
+.memory-modal-subtitle {
+    font-size: 12px;
+    color: #8B8D91;
+    margin: 0;
+}
+
+.memory-modal-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+    color: #8B8D91;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.memory-modal-close:hover {
+    background: #222427;
+    color: #C9C9C9;
+}
+
+.memory-modal-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px 20px;
+}
+
+/* 添加记忆表单 */
+.memory-add-form {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.memory-input {
+    flex: 1;
+    padding: 8px 12px;
+    background: #222427;
+    border: 1px solid #2D2F33;
+    border-radius: 6px;
+    color: #C9C9C9;
+    font-size: 13px;
+    outline: none;
+}
+
+.memory-input:focus {
+    border-color: #8974C6;
+}
+
+.memory-input::placeholder {
+    color: #6B6D71;
+}
+
+.memory-add-btn {
+    padding: 8px 16px;
+    background: #8974C6;
+    border: none;
+    border-radius: 6px;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.memory-add-btn:hover {
+    background: #9B87D4;
+}
+
+/* 记忆管理列表 */
+.memory-manage-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.memory-manage-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    background: #222427;
+    border: 1px solid #2D2F33;
+    border-radius: 8px;
+}
+
+.memory-manage-keyword {
+    font-size: 12px;
+    font-weight: 600;
+    color: #FFFFFF;
+    min-width: 80px;
+}
+
+.memory-manage-value {
+    flex: 1;
+    font-size: 12px;
+    color: #C9C9C9;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.memory-manage-delete {
+    width: 24px;
+    height: 24px;
+    background: transparent;
+    border: none;
+    border-radius: 4px;
+    color: #8B8D91;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.memory-manage-delete:hover {
+    background: rgba(245, 87, 108, 0.15);
+    color: #f5576c;
+}
+
+/* ==================== 美术/音频参考库弹窗样式 ==================== */
+.style-prompt-section {
+    margin-bottom: 16px;
+}
+
+.style-prompt-section .form-label,
+.upload-section .form-label {
+    display: block;
+    font-size: 12px;
+    color: #8B8D91;
+    margin-bottom: 8px;
+}
+
+.style-prompt-section .form-textarea {
+    width: 100%;
+    min-height: 60px;
+    padding: 10px 12px;
+    background: #222427;
+    border: 1px solid #2D2F33;
+    border-radius: 6px;
+    color: #C9C9C9;
+    font-size: 13px;
+    resize: vertical;
+    outline: none;
+}
+
+.style-prompt-section .form-textarea:focus {
+    border-color: #8974C6;
+}
+
+.upload-section {
+    margin-bottom: 16px;
+}
+
+.upload-row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+/* 参考图列表 */
+.art-ref-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.art-ref-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    background: #222427;
+    border: 1px solid #2D2F33;
+    border-radius: 8px;
+}
+
+.art-ref-thumb {
+    width: 48px;
+    height: 48px;
+    border-radius: 6px;
+    background-size: cover;
+    background-position: center;
+    flex-shrink: 0;
+}
+
+.art-ref-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.art-ref-name {
+    font-size: 12px;
+    color: #C9C9C9;
+    margin-bottom: 4px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.art-ref-type {
+    display: inline-block;
+    padding: 2px 8px;
+    background: rgba(137, 116, 198, 0.15);
+    border: 1px solid rgba(137, 116, 198, 0.3);
+    border-radius: 4px;
+    font-size: 10px;
+    color: #8974C6;
+}
+
+.art-ref-delete {
+    width: 24px;
+    height: 24px;
+    background: transparent;
+    border: none;
+    border-radius: 4px;
+    color: #8B8D91;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.art-ref-delete:hover {
+    background: rgba(245, 87, 108, 0.15);
+    color: #f5576c;
+}
+
+/* 音频参考列表 */
+.audio-ref-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.audio-ref-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    background: #222427;
+    border: 1px solid #2D2F33;
+    border-radius: 8px;
+}
+
+.audio-ref-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.audio-ref-icon svg {
+    width: 20px;
+    height: 20px;
+    color: white;
+}
+
+.audio-ref-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.audio-ref-name {
+    font-size: 12px;
+    color: #C9C9C9;
+    margin-bottom: 4px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.audio-ref-type {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 10px;
+}
+
+.audio-ref-type.bgm {
+    background: rgba(102, 126, 234, 0.15);
+    border: 1px solid rgba(102, 126, 234, 0.3);
+    color: #667eea;
+}
+
+.audio-ref-type.sfx {
+    background: rgba(240, 147, 251, 0.15);
+    border: 1px solid rgba(240, 147, 251, 0.3);
+    color: #f093fb;
+}
+
+.audio-ref-type.vo {
+    background: rgba(79, 172, 254, 0.15);
+    border: 1px solid rgba(79, 172, 254, 0.3);
+    color: #4facfe;
+}
+
+.audio-ref-delete {
+    width: 24px;
+    height: 24px;
+    background: transparent;
+    border: none;
+    border-radius: 4px;
+    color: #8B8D91;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.audio-ref-delete:hover {
+    background: rgba(245, 87, 108, 0.15);
+    color: #f5576c;
+}
+
+/* 版本管理列表 */
+.version-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.version-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    background: #222427;
+    border: 1px solid #2D2F33;
+    border-radius: 8px;
+}
+
+.version-item.current {
+    border-color: #8974C6;
+    background: rgba(137, 116, 198, 0.1);
+}
+
+.version-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.version-number {
+    font-size: 13px;
+    font-weight: 600;
+    color: #FFFFFF;
+    margin-bottom: 4px;
+}
+
+.version-meta {
+    display: flex;
+    gap: 12px;
+    font-size: 11px;
+    color: #8B8D91;
+}
+
+.version-date::before {
+    content: '📅 ';
+}
+
+.version-author::before {
+    content: '👤 ';
+}
+
+.version-desc {
+    font-size: 11px;
+    color: #6B6D71;
+    margin-top: 4px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.version-current-badge {
+    padding: 2px 8px;
+    background: rgba(137, 116, 198, 0.2);
+    border: 1px solid #8974C6;
+    border-radius: 4px;
+    font-size: 10px;
+    color: #8974C6;
+}
+
+.version-rollback-btn {
+    padding: 4px 12px;
+    background: transparent;
+    border: 1px solid #3A3C40;
+    border-radius: 4px;
+    font-size: 11px;
+    color: #8B8D91;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.version-rollback-btn:hover {
+    background: rgba(137, 116, 198, 0.15);
+    border-color: #8974C6;
+    color: #8974C6;
 }

@@ -1244,11 +1244,38 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // ==================== 策划模块功能 ====================
     
-    // 模拟数据：文档列表
-    let docListData = [
-        { id: 1, name: '核心玩法设计.docx', type: 'docx' },
-        { id: 2, name: '数值设计规范.pdf', type: 'pdf' },
-        { id: 3, name: '关卡设计稿.md', type: 'md' }
+    // 模拟数据：记忆库词条
+    let memoryStoreData = [
+        { id: 1, keyword: '主角名字', value: '李逍遥', category: '角色设定', source: 'AI提取' },
+        { id: 2, keyword: '游戏类型', value: '开放世界RPG', category: '核心设定', source: 'AI提取' },
+        { id: 3, keyword: '世界观', value: '仙侠古风', category: '世界观', source: 'AI提取' },
+        { id: 4, keyword: '核心玩法', value: '御剑飞行+回合制战斗', category: '玩法机制', source: 'AI提取' }
+    ];
+    
+    // 美术参考图数据
+    let artRefData = [
+        { id: 1, name: '角色参考A.jpg', type: '角色', thumb: 'linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%)' },
+        { id: 2, name: '场景概念B.jpg', type: '背景', thumb: 'linear-gradient(135deg, #a8edea 0%, #fed6e3 100%)' },
+        { id: 3, name: 'UI风格C.jpg', type: 'UI', thumb: 'linear-gradient(135deg, #d299c2 0%, #fef9d7 100%)' },
+        { id: 4, name: '特效参考D.jpg', type: '特效', thumb: 'linear-gradient(135deg, #89f7fe 0%, #66a6ff 100%)' },
+        { id: 5, name: '图标集E.jpg', type: '图标', thumb: 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)' }
+    ];
+    
+    // 音频参考数据
+    let audioRefData = [
+        { id: 1, name: '战斗BGM.mp3', type: 'BGM' },
+        { id: 2, name: '点击音效.mp3', type: 'SFX' },
+        { id: 3, name: '角色配音.mp3', type: 'VO' }
+    ];
+    
+    // 版本管理数据
+    let versionData = [
+        { id: 1, version: 'v1.2.5', date: '2024-01-15', author: '张三', desc: '修复战斗系统BUG', current: true },
+        { id: 2, version: 'v1.2.4', date: '2024-01-12', author: '李四', desc: '新增角色技能系统', current: false },
+        { id: 3, version: 'v1.2.3', date: '2024-01-10', author: '王五', desc: '优化UI交互体验', current: false },
+        { id: 4, version: 'v1.2.2', date: '2024-01-08', author: '张三', desc: '调整数值平衡', current: false },
+        { id: 5, version: 'v1.2.1', date: '2024-01-05', author: '李四', desc: '新增副本关卡', current: false },
+        { id: 6, version: 'v1.2.0', date: '2024-01-01', author: '王五', desc: '大版本更新', current: false }
     ];
     
     // 模拟数据：配置表
@@ -1329,29 +1356,290 @@ document.addEventListener('DOMContentLoaded', function() {
     let currentConfigTable = null;
     
     // 获取DOM元素
-    const docList = document.getElementById('docList');
+    const memoryList = document.getElementById('memoryList');
     const configGrid = document.getElementById('configGrid');
     const planningContainer = document.querySelector('.planning-container');
     const configDetail = document.getElementById('configDetail');
-    const uploadDocBtn = document.getElementById('uploadDocBtn');
-    const aiGenDocBtn = document.getElementById('aiGenDocBtn');
     const backToListBtn = document.getElementById('backToListBtn');
     const saveConfigBtn = document.getElementById('saveConfigBtn');
     const addRowBtn = document.getElementById('addRowBtn');
     const aiFillDetailBtn = document.getElementById('aiFillDetailBtn');
     
-    // 渲染文档列表
-    function renderDocList() {
-        if (!docList) return;
-        docList.innerHTML = docListData.map(doc => `
-            <div class="doc-item" data-id="${doc.id}">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M14 2H6C5.4 2 5 2.4 5 3V13C5 13.6 5.4 14 6 14H14C14.6 14 15 13.6 15 13V3C15 2.4 14.6 2 14 2Z"/>
-                    <path d="M3 4H1V14C1 14.6 1.4 15 2 15H12V13H3V4Z"/>
-                </svg>
-                ${doc.name}
+    // 记忆库管理弹窗相关元素
+    const manageMemoryBtn = document.getElementById('manageMemoryBtn');
+    const memoryModal = document.getElementById('memoryModal');
+    const memoryModalOverlay = document.getElementById('memoryModalOverlay');
+    const memoryModalClose = document.getElementById('memoryModalClose');
+    const memoryManageList = document.getElementById('memoryManageList');
+    const memoryKeywordInput = document.getElementById('memoryKeywordInput');
+    const memoryValueInput = document.getElementById('memoryValueInput');
+    const memoryAddBtn = document.getElementById('memoryAddBtn');
+    const memoryCount = document.getElementById('memoryCount');
+    
+    // 更新记忆库数量显示
+    function updateMemoryCount() {
+        if (memoryCount) {
+            memoryCount.textContent = memoryStoreData.length;
+        }
+    }
+    
+    // 打开记忆库管理弹窗
+    function openMemoryModal() {
+        if (memoryModal) {
+            memoryModal.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+            renderMemoryManageList();
+        }
+    }
+    
+    // 关闭记忆库管理弹窗
+    function closeMemoryModal() {
+        if (memoryModal) {
+            memoryModal.style.display = 'none';
+            document.body.style.overflow = '';
+        }
+    }
+    
+    // 渲染记忆库管理列表
+    function renderMemoryManageList() {
+        if (!memoryManageList) return;
+        memoryManageList.innerHTML = memoryStoreData.map(memory => `
+            <div class="memory-manage-item" data-id="${memory.id}">
+                <span class="memory-manage-keyword">${memory.keyword}</span>
+                <span class="memory-manage-value">${memory.value}</span>
+                <button class="memory-manage-delete" data-id="${memory.id}">✕</button>
             </div>
         `).join('');
+        
+        // 绑定删除事件
+        memoryManageList.querySelectorAll('.memory-manage-delete').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const id = parseInt(this.dataset.id);
+                deleteMemoryItem(id);
+            });
+        });
+    }
+    
+    // 删除记忆词条
+    function deleteMemoryItem(id) {
+        memoryStoreData = memoryStoreData.filter(m => m.id !== id);
+        renderMemoryManageList();
+        updateMemoryCount();
+    }
+    
+    // 添加记忆词条
+    function addMemoryItemFromModal() {
+        const keyword = memoryKeywordInput.value.trim();
+        const value = memoryValueInput.value.trim();
+        
+        if (!keyword || !value) {
+            showToast('请输入关键词和值');
+            return;
+        }
+        
+        const newMemory = {
+            id: Date.now(),
+            keyword: keyword,
+            value: value,
+            category: '自定义',
+            source: '手动添加'
+        };
+        
+        memoryStoreData.push(newMemory);
+        memoryKeywordInput.value = '';
+        memoryValueInput.value = '';
+        renderMemoryManageList();
+        updateMemoryCount();
+        showToast('已添加记忆');
+    }
+    
+    // ==================== 美术参考库管理 ====================
+    const manageArtRefBtn = document.getElementById('manageArtRefBtn');
+    const artRefModal = document.getElementById('artRefModal');
+    const artRefModalOverlay = document.getElementById('artRefModalOverlay');
+    const artRefModalClose = document.getElementById('artRefModalClose');
+    const artRefList = document.getElementById('artRefList');
+    const artRefCount = document.getElementById('artRefCount');
+    
+    function updateArtRefCount() {
+        if (artRefCount) {
+            artRefCount.textContent = artRefData.length;
+        }
+    }
+    
+    function openArtRefModal() {
+        if (artRefModal) {
+            artRefModal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+            renderArtRefList();
+        }
+    }
+    
+    function closeArtRefModal() {
+        if (artRefModal) {
+            artRefModal.style.display = 'none';
+            document.body.style.overflow = '';
+        }
+    }
+    
+    function renderArtRefList() {
+        if (!artRefList) return;
+        artRefList.innerHTML = artRefData.map(item => `
+            <div class="art-ref-item" data-id="${item.id}">
+                <div class="art-ref-thumb" style="background: ${item.thumb};"></div>
+                <div class="art-ref-info">
+                    <div class="art-ref-name">${item.name}</div>
+                    <span class="art-ref-type">${item.type}</span>
+                </div>
+                <button class="art-ref-delete" data-id="${item.id}">✕</button>
+            </div>
+        `).join('');
+        
+        artRefList.querySelectorAll('.art-ref-delete').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const id = parseInt(this.dataset.id);
+                deleteArtRefItem(id);
+            });
+        });
+    }
+    
+    function deleteArtRefItem(id) {
+        artRefData = artRefData.filter(item => item.id !== id);
+        renderArtRefList();
+        updateArtRefCount();
+        showToast('已删除参考图');
+    }
+    
+    // ==================== 音效参考库管理 ====================
+    const manageAudioRefBtn = document.getElementById('manageAudioRefBtn');
+    const audioRefModal = document.getElementById('audioRefModal');
+    const audioRefModalOverlay = document.getElementById('audioRefModalOverlay');
+    const audioRefModalClose = document.getElementById('audioRefModalClose');
+    const audioRefList = document.getElementById('audioRefList');
+    const audioRefCount = document.getElementById('audioRefCount');
+    
+    function updateAudioRefCount() {
+        if (audioRefCount) {
+            audioRefCount.textContent = audioRefData.length;
+        }
+    }
+    
+    function openAudioRefModal() {
+        if (audioRefModal) {
+            audioRefModal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+            renderAudioRefList();
+        }
+    }
+    
+    function closeAudioRefModal() {
+        if (audioRefModal) {
+            audioRefModal.style.display = 'none';
+            document.body.style.overflow = '';
+        }
+    }
+    
+    function renderAudioRefList() {
+        if (!audioRefList) return;
+        const typeColors = {
+            'BGM': 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+            'SFX': 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)',
+            'VO': 'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)'
+        };
+        
+        audioRefList.innerHTML = audioRefData.map(item => `
+            <div class="audio-ref-item" data-id="${item.id}">
+                <div class="audio-ref-icon" style="background: ${typeColors[item.type]};">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 18V5l12-2v13"/>
+                        <circle cx="6" cy="18" r="3"/>
+                        <circle cx="18" cy="16" r="3"/>
+                    </svg>
+                </div>
+                <div class="audio-ref-info">
+                    <div class="audio-ref-name">${item.name}</div>
+                    <span class="audio-ref-type ${item.type.toLowerCase()}">${item.type}</span>
+                </div>
+                <button class="audio-ref-delete" data-id="${item.id}">✕</button>
+            </div>
+        `).join('');
+        
+        audioRefList.querySelectorAll('.audio-ref-delete').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const id = parseInt(this.dataset.id);
+                deleteAudioRefItem(id);
+            });
+        });
+    }
+    
+    function deleteAudioRefItem(id) {
+        audioRefData = audioRefData.filter(item => item.id !== id);
+        renderAudioRefList();
+        updateAudioRefCount();
+        showToast('已删除音频');
+    }
+    
+    // ==================== 版本管理库 ====================
+    const manageVersionBtn = document.getElementById('manageVersionBtn');
+    const versionModal = document.getElementById('versionModal');
+    const versionModalOverlay = document.getElementById('versionModalOverlay');
+    const versionModalClose = document.getElementById('versionModalClose');
+    const versionList = document.getElementById('versionList');
+    const versionCount = document.getElementById('versionCount');
+    
+    function updateVersionCount() {
+        if (versionCount) {
+            versionCount.textContent = versionData.length;
+        }
+    }
+    
+    function openVersionModal() {
+        if (versionModal) {
+            versionModal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+            renderVersionList();
+        }
+    }
+    
+    function closeVersionModal() {
+        if (versionModal) {
+            versionModal.style.display = 'none';
+            document.body.style.overflow = '';
+        }
+    }
+    
+    function renderVersionList() {
+        if (!versionList) return;
+        versionList.innerHTML = versionData.map(item => `
+            <div class="version-item ${item.current ? 'current' : ''}" data-id="${item.id}">
+                <div class="version-info">
+                    <div class="version-number">${item.version}</div>
+                    <div class="version-meta">
+                        <span class="version-date">${item.date}</span>
+                        <span class="version-author">${item.author}</span>
+                    </div>
+                    <div class="version-desc">${item.desc}</div>
+                </div>
+                ${item.current ? '<span class="version-current-badge">当前</span>' : `<button class="version-rollback-btn" data-id="${item.id}">回滚</button>`}
+            </div>
+        `).join('');
+        
+        versionList.querySelectorAll('.version-rollback-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const id = parseInt(this.dataset.id);
+                rollbackVersion(id);
+            });
+        });
+    }
+    
+    function rollbackVersion(id) {
+        versionData.forEach(v => v.current = false);
+        const target = versionData.find(v => v.id === id);
+        if (target) {
+            target.current = true;
+            renderVersionList();
+            showToast(`已回滚到 ${target.version}`);
+        }
     }
     
     // 渲染配置表网格
@@ -1556,39 +1844,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
     
     // 上传文档
-    function uploadDocument() {
-        const input = document.createElement('input');
-        input.type = 'file';
-        input.accept = '.docx,.pdf,.md,.txt';
-        input.onchange = function(e) {
-            const file = e.target.files[0];
-            if (file) {
-                const newDoc = {
-                    id: Date.now(),
-                    name: file.name,
-                    type: file.name.split('.').pop()
-                };
-                docListData.push(newDoc);
-                renderDocList();
-                showToast(`已上传: ${file.name}`);
-            }
-        };
-        input.click();
-    }
-    
-    // AI生成文档
-    function aiGenerateDocument() {
-        const docName = 'AI生成文档_' + new Date().toLocaleDateString() + '.md';
-        const newDoc = {
-            id: Date.now(),
-            name: docName,
-            type: 'md'
-        };
-        docListData.push(newDoc);
-        renderDocList();
-        showToast(`AI已生成: ${docName}`);
-    }
-    
+    // 添加记忆词条
     // 显示提示
     function showToast(message) {
         const toast = document.createElement('div');
@@ -2358,6 +2614,17 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // 初始化人格选择功能
     function initPersonaSelector() {
+        // 员工卡片的更换按钮
+        const employeeReplaceBtn = document.querySelector('.employee-replace-btn');
+        if (employeeReplaceBtn) {
+            employeeReplaceBtn.addEventListener('click', function() {
+                currentPersonaType = 'planning';
+                currentPersonaCard = this.closest('.employee-card');
+                openPersonaModal();
+            });
+        }
+        
+        // 设置页的人格卡片更换按钮
         const replaceBtns = document.querySelectorAll('.persona-replace-btn');
         replaceBtns.forEach(btn => {
             btn.addEventListener('click', function() {
@@ -2459,19 +2726,34 @@ document.addEventListener('DOMContentLoaded', function() {
         const persona = personaData[currentPersonaType].find(p => p.id === personaId);
         if (!persona) return;
 
-        // 更新卡片内容
-        const avatar = currentPersonaCard.querySelector('.avatar-placeholder');
-        const name = currentPersonaCard.querySelector('.persona-name');
-        const desc = currentPersonaCard.querySelector('.persona-desc');
+        // 判断是员工卡片还是设置页的人格卡片
+        if (currentPersonaCard.classList.contains('employee-card')) {
+            // 更新员工卡片
+            const avatarImg = currentPersonaCard.querySelector('.employee-avatar img');
+            const nameEl = currentPersonaCard.querySelector('.employee-name');
+            
+            if (avatarImg) {
+                // 使用dicebear API生成新头像
+                avatarImg.src = `https://api.dicebear.com/7.x/avataaars/svg?seed=${persona.id}&backgroundColor=b6e3f4`;
+            }
+            if (nameEl) {
+                nameEl.textContent = persona.name;
+            }
+        } else {
+            // 更新设置页的人格卡片
+            const avatar = currentPersonaCard.querySelector('.avatar-placeholder');
+            const name = currentPersonaCard.querySelector('.persona-name');
+            const desc = currentPersonaCard.querySelector('.persona-desc');
 
-        if (avatar) {
-            avatar.style.background = persona.color;
-        }
-        if (name) {
-            name.textContent = persona.name;
-        }
-        if (desc) {
-            desc.textContent = persona.title + '，' + persona.desc.split('，')[1];
+            if (avatar) {
+                avatar.style.background = persona.color;
+            }
+            if (name) {
+                name.textContent = persona.name;
+            }
+            if (desc) {
+                desc.textContent = persona.title + '，' + persona.desc.split('，')[1];
+            }
         }
 
         // 添加选择动画
@@ -2507,15 +2789,63 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
     
+    // 绑定记忆库管理弹窗事件
+    if (manageMemoryBtn) {
+        manageMemoryBtn.addEventListener('click', openMemoryModal);
+    }
+    
+    if (memoryModalOverlay) {
+        memoryModalOverlay.addEventListener('click', closeMemoryModal);
+    }
+    
+    if (memoryModalClose) {
+        memoryModalClose.addEventListener('click', closeMemoryModal);
+    }
+    
+    if (memoryAddBtn) {
+        memoryAddBtn.addEventListener('click', addMemoryItemFromModal);
+    }
+    
+    // 绑定美术参考库弹窗事件
+    if (manageArtRefBtn) {
+        manageArtRefBtn.addEventListener('click', openArtRefModal);
+    }
+    
+    if (artRefModalOverlay) {
+        artRefModalOverlay.addEventListener('click', closeArtRefModal);
+    }
+    
+    if (artRefModalClose) {
+        artRefModalClose.addEventListener('click', closeArtRefModal);
+    }
+    
+    // 绑定音效参考库弹窗事件
+    if (manageAudioRefBtn) {
+        manageAudioRefBtn.addEventListener('click', openAudioRefModal);
+    }
+    
+    if (audioRefModalOverlay) {
+        audioRefModalOverlay.addEventListener('click', closeAudioRefModal);
+    }
+    
+    if (audioRefModalClose) {
+        audioRefModalClose.addEventListener('click', closeAudioRefModal);
+    }
+    
+    // 绑定版本管理库弹窗事件
+    if (manageVersionBtn) {
+        manageVersionBtn.addEventListener('click', openVersionModal);
+    }
+    
+    if (versionModalOverlay) {
+        versionModalOverlay.addEventListener('click', closeVersionModal);
+    }
+    
+    if (versionModalClose) {
+        versionModalClose.addEventListener('click', closeVersionModal);
+    }
+    
     // 绑定事件
-    if (uploadDocBtn) {
-        uploadDocBtn.addEventListener('click', uploadDocument);
-    }
-    
-    if (aiGenDocBtn) {
-        aiGenDocBtn.addEventListener('click', aiGenerateDocument);
-    }
-    
     if (backToListBtn) {
         backToListBtn.addEventListener('click', backToList);
     }
@@ -2533,7 +2863,10 @@ document.addEventListener('DOMContentLoaded', function() {
     }
     
     // 初始化渲染
-    renderDocList();
+    updateMemoryCount();
+    updateArtRefCount();
+    updateAudioRefCount();
+    updateVersionCount();
     renderConfigGrid();
     
     // 添加滑入动画样式
@@ -2898,55 +3231,6 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     // ==================== 策划聊天页AI功能按钮 ====================
-    
-    // AI润色按钮 - 发送消息到对话框
-    const aiPolishBtn = document.getElementById('aiPolishBtn');
-    if (aiPolishBtn) {
-        aiPolishBtn.addEventListener('click', function() {
-            // 获取主策名称
-            const designPersonaCard = document.getElementById('designPersonaCard');
-            const personaName = designPersonaCard?.querySelector('.persona-name')?.textContent || '宫本茂型';
-            
-            // 构建消息
-            const message = `帮我以 #${personaName}#的风格，润色游戏简介`;
-            
-            // 填充到输入框并聚焦
-            if (globalMessageInput) {
-                globalMessageInput.value = message;
-                globalMessageInput.focus();
-                globalMessageInput.style.height = 'auto';
-                globalMessageInput.style.height = Math.min(globalMessageInput.scrollHeight, 120) + 'px';
-                
-                showToast('已生成AI润色消息，请查看对话框');
-            }
-        });
-    }
-    
-    // AI转方案按钮 - 在聊天框预填写文本
-    const aiConvertBtn = document.getElementById('aiConvertBtn');
-    if (aiConvertBtn) {
-        aiConvertBtn.addEventListener('click', function() {
-            if (globalMessageInput) {
-                globalMessageInput.value = '@宫本茂 请帮我将游戏简介转成游戏策划案';
-                globalMessageInput.focus();
-                globalMessageInput.style.height = 'auto';
-                globalMessageInput.style.height = Math.min(globalMessageInput.scrollHeight, 120) + 'px';
-            }
-        });
-    }
-    
-    // 内容库AI生成按钮 - 在聊天框预填写文本
-    // 注意：aiGenDocBtn 已在第1302行声明，这里直接使用
-    if (aiGenDocBtn) {
-        aiGenDocBtn.addEventListener('click', function() {
-            if (globalMessageInput) {
-                globalMessageInput.value = '@宫本茂 帮我生成以下内容，形成一个markdown文档';
-                globalMessageInput.focus();
-                globalMessageInput.style.height = 'auto';
-                globalMessageInput.style.height = Math.min(globalMessageInput.scrollHeight, 120) + 'px';
-            }
-        });
-    }
 
     // 初始化风格设定区域展开/收起功能
     initStyleSectionToggle();
